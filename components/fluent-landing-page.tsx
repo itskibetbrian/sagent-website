@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   Button,
   makeStyles,
@@ -337,6 +338,49 @@ const useStyles = makeStyles({
     fontSize: tokens.fontSizeBase200,
     color: tokens.colorNeutralForeground2,
   },
+  imageSection: {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: tokens.spacingVerticalL,
+  },
+  responsiveImage: {
+    width: '100%',
+    height: 'auto',
+    borderRadius: tokens.borderRadiusMedium,
+    objectFit: 'contain',
+  },
+  integrationGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+    gap: tokens.spacingHorizontalL,
+    width: '100%',
+    marginTop: tokens.spacingVerticalL,
+    alignItems: 'center',
+    justifyItems: 'center',
+  },
+  integrationItem: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: tokens.spacingHorizontalM,
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: tokens.colorNeutralBackground2,
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    transition: 'all 0.2s ease',
+    ':hover': {
+      backgroundColor: tokens.colorNeutralBackground1Hover,
+      transform: 'translateY(-2px)',
+    },
+  },
+  integrationText: {
+    fontSize: tokens.fontSizeBase100,
+    color: tokens.colorNeutralForeground2,
+    marginTop: tokens.spacingVerticalXS,
+    textAlign: 'center',
+  },
 })
 
 const features = [
@@ -485,6 +529,101 @@ export default function FluentLandingPage() {
                     <p className={styles.featureText}>{feature.description}</p>
                   </div>
                 ))}
+              </div>
+              <div className={styles.imageSection}>
+                <Image
+                  src="/features-illustration.png"
+                  alt="Save, Organize, Send features illustration"
+                  width={600}
+                  height={300}
+                  className={styles.responsiveImage}
+                  priority
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Integrations Section */}
+        <section className={styles.sectionBlock}>
+          <div className={styles.sectionInner}>
+            <div style={{ width: '100%' }}>
+              <h2 className={styles.sectionTitle}>Works with the apps you already use</h2>
+              <p className={styles.sectionDescription}>
+                Share your saved messages to Slack, WhatsApp, Email, and more with a single tap.
+              </p>
+              <div className={styles.imageSection}>
+                <Image
+                  src="/integrations.png"
+                  alt="Integration platforms: Slack, WhatsApp, Email, Telegram, LinkedIn, Instagram, SMS, Messenger"
+                  width={800}
+                  height={300}
+                  className={styles.responsiveImage}
+                  priority={false}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* App Mockup Section */}
+        <section className={styles.sectionBlock}>
+          <div className={styles.sectionInner}>
+            <div style={{ width: '100%' }}>
+              <h2 className={styles.sectionTitle}>How it works</h2>
+              <p className={styles.sectionDescription}>
+                Built for absolute clarity and focused work. Save your messages in smart folders to find and reuse them instantly.
+              </p>
+              <div className={styles.imageSection}>
+                <Image
+                  src="/app-mockup.png"
+                  alt="Sagent app interface mockup showing message organizing and sending features"
+                  width={500}
+                  height={600}
+                  className={styles.responsiveImage}
+                  priority={false}
+                  style={{ maxWidth: '500px' }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats Section */}
+        <section className={styles.sectionBlock}>
+          <div className={styles.sectionInner}>
+            <div style={{ width: '100%' }}>
+              <h2 className={styles.sectionTitle}>10x your productivity</h2>
+              <p className={styles.sectionDescription}>
+                Save hours every week by sending more messages faster with templates and smart organization.
+              </p>
+              <div className={styles.imageSection}>
+                <Image
+                  src="/revenue-chart.png"
+                  alt="Revenue growth chart showing $317,731 invoiced revenue from Aug 2023 to Aug 2024"
+                  width={700}
+                  height={350}
+                  className={styles.responsiveImage}
+                  priority={false}
+                />
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: tokens.spacingHorizontalL, marginTop: tokens.spacingVerticalL, width: '100%' }}>
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: tokens.colorBrandForeground1, marginBottom: tokens.spacingVerticalS }}>50K+</div>
+                  <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>Messages sent daily</div>
+                </div>
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: tokens.colorBrandForeground1, marginBottom: tokens.spacingVerticalS }}>4.8★</div>
+                  <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>App Store Rating</div>
+                </div>
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: tokens.colorBrandForeground1, marginBottom: tokens.spacingVerticalS }}>100%</div>
+                  <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>Offline Secure</div>
+                </div>
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: tokens.colorBrandForeground1, marginBottom: tokens.spacingVerticalS }}>{'<'}10s</div>
+                  <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>Average send time</div>
+                </div>
               </div>
             </div>
           </div>
