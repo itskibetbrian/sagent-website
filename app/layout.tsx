@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Instrument_Serif, Onest } from "next/font/google"
+import { Instrument_Serif, Onest, Plus_Jakarta_Sans } from "next/font/google"
 import { defaultDescription, iconPath, ogImage, ogImagePath, siteName, siteUrl, themeColor, absoluteUrl } from "@/lib/seo"
 import { Providers } from "./providers"
 import "./globals.css"
@@ -9,6 +9,14 @@ const onest = Onest({
   subsets: ["latin"],
   variable: "--font-onest",
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: true,
+})
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   preload: true,
 })
@@ -165,7 +173,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-white text-[#37322F] relative min-h-screen">
+      <body className={`${onest.variable} ${plusJakartaSans.variable} ${instrumentSerif.variable} font-sans antialiased bg-white text-[#37322F] relative min-h-screen`}>
         {/* Subtle Gradient Blobs for Glassmorphism Context */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#7C3AED]/5 blur-[120px]" />

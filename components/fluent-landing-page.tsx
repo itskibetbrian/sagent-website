@@ -4,22 +4,17 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import {
   Button,
-  Title1,
-  Title3,
-  Subtitle2,
-  Body1,
-  Caption1,
   makeStyles,
   mergeClasses,
   tokens,
 } from '@fluentui/react-components'
 import {
   ArrowUpload20Regular as DownloadIcon,
-  Play20Regular as PlayIcon,
   CheckmarkCircle20Regular as CheckIcon,
+  Add20Regular as PlusIcon,
+  Subtract20Regular as MinusIcon,
 } from '@fluentui/react-icons'
 import { Header } from './header'
-import { Badge } from './fluent-badge'
 
 const useStyles = makeStyles({
   container: {
@@ -27,129 +22,85 @@ const useStyles = makeStyles({
     minHeight: '100vh',
     display: 'flex',
     flexDirection: 'column',
-    alignItems: 'stretch',
     backgroundColor: tokens.colorNeutralBackground1,
-  },
-  pageContent: {
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: tokens.spacingVerticalL,
   },
   heroSection: {
     width: '100%',
-    position: 'relative',
-    overflow: 'hidden',
-    minHeight: '85vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: tokens.spacingVerticalXXL,
-    paddingBottom: tokens.spacingVerticalL,
-  },
-  heroBackground: {
-    position: 'absolute',
-    inset: 0,
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#000000',
-    zIndex: 0,
-  },
-  heroOverlay: {
-    position: 'absolute',
-    inset: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    backgroundImage: 'linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(255,255,255,1))',
-    zIndex: 1,
-  },
-  heroContent: {
-    position: 'relative',
-    zIndex: 10,
-    maxWidth: '768px',
+    minHeight: '600px',
+    paddingTop: '120px',
+    paddingBottom: tokens.spacingVerticalXXL,
+    paddingLeft: tokens.spacingHorizontalL,
+    paddingRight: tokens.spacingHorizontalL,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: tokens.spacingVerticalL,
-    paddingLeft: tokens.spacingHorizontalM,
-    paddingRight: tokens.spacingHorizontalM,
-    marginBottom: tokens.spacingVerticalXL,
+    textAlign: 'center',
   },
   heroTitle: {
-    fontSize: tokens.fontSizeHero1,
-    fontWeight: tokens.fontWeightBold,
-    color: 'white',
-    textAlign: 'center',
+    fontSize: '3.5rem',
+    fontWeight: 700,
     lineHeight: '1.1',
-    textShadow: '0 4px 30px rgba(0, 0, 0, 0.3)',
+    marginBottom: tokens.spacingVerticalL,
+    color: tokens.colorNeutralForeground1,
+    maxWidth: '900px',
+    fontFamily: 'var(--font-plus-jakarta)',
+    '@media (max-width: 768px)': {
+      fontSize: '2rem',
+    },
   },
-  downloadSection: {
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: tokens.spacingVerticalM,
-    paddingTop: tokens.spacingVerticalL,
-    paddingBottom: tokens.spacingVerticalL,
-    paddingLeft: tokens.spacingHorizontalM,
-    paddingRight: tokens.spacingHorizontalM,
-    borderBottom: `1px solid ${tokens.colorNeutralStroke1}`,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    backdropFilter: 'blur(8px)',
+  heroDescription: {
+    fontSize: tokens.fontSizeBase400,
+    color: tokens.colorNeutralForeground2,
+    maxWidth: '600px',
+    marginBottom: tokens.spacingVerticalXL,
+    lineHeight: '1.6',
   },
-  downloadButtons: {
+  ctaButtons: {
     display: 'flex',
+    gap: tokens.spacingHorizontalM,
     flexWrap: 'wrap',
     justifyContent: 'center',
-    alignItems: 'center',
-    gap: tokens.spacingHorizontalM,
-    width: '100%',
-    maxWidth: '500px',
-  },
-  downloadButton: {
-    flex: '1 1 auto',
-    minWidth: '200px',
-  },
-  downloadText: {
-    textAlign: 'center',
-    color: tokens.colorNeutralForeground3,
-    fontSize: tokens.fontSizeBase200,
   },
   sectionBlock: {
     width: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'stretch',
+    paddingTop: tokens.spacingVerticalXXL,
+    paddingBottom: tokens.spacingVerticalXXL,
+    paddingLeft: tokens.spacingHorizontalL,
+    paddingRight: tokens.spacingHorizontalL,
     borderBottom: `1px solid ${tokens.colorNeutralStroke1}`,
   },
   sectionInner: {
-    maxWidth: '800px',
+    maxWidth: '1200px',
     marginLeft: 'auto',
     marginRight: 'auto',
-    paddingLeft: tokens.spacingHorizontalM,
-    paddingRight: tokens.spacingHorizontalM,
-    paddingTop: tokens.spacingVerticalL,
-    paddingBottom: tokens.spacingVerticalL,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: tokens.spacingVerticalM,
-    textAlign: 'center',
+    width: '100%',
   },
   sectionTitle: {
-    fontSize: tokens.fontSizeHero2,
-    fontWeight: tokens.fontWeightBold,
+    fontSize: '2.5rem',
+    fontWeight: 700,
+    marginBottom: tokens.spacingVerticalL,
     color: tokens.colorNeutralForeground1,
+    fontFamily: 'var(--font-plus-jakarta)',
+    textAlign: 'center',
+    '@media (max-width: 768px)': {
+      fontSize: '1.75rem',
+    },
   },
   sectionDescription: {
     fontSize: tokens.fontSizeBase300,
     color: tokens.colorNeutralForeground2,
+    textAlign: 'center',
+    maxWidth: '600px',
+    marginBottom: tokens.spacingVerticalL,
     lineHeight: '1.6',
   },
   featureGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
     gap: tokens.spacingHorizontalL,
     width: '100%',
     marginTop: tokens.spacingVerticalL,
@@ -162,23 +113,23 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusMedium,
     backgroundColor: tokens.colorNeutralBackground2,
     border: `1px solid ${tokens.colorNeutralStroke1}`,
-    transition: 'all 0.2s ease',
+    transition: 'all 0.3s ease',
     ':hover': {
-      backgroundColor: tokens.colorNeutralBackground1Hover,
+      transform: 'translateY(-4px)',
       boxShadow: tokens.shadow8,
     },
   },
   featureIcon: {
-    fontSize: '32px',
+    fontSize: '2.5rem',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: tokens.colorBrandForeground1,
   },
   featureTitle: {
     fontSize: tokens.fontSizeBase500,
     fontWeight: tokens.fontWeightSemibold,
     color: tokens.colorNeutralForeground1,
+    fontFamily: 'var(--font-plus-jakarta)',
   },
   featureText: {
     fontSize: tokens.fontSizeBase200,
@@ -202,7 +153,6 @@ const useStyles = makeStyles({
     transition: 'all 0.2s ease',
     ':hover': {
       boxShadow: tokens.shadow8,
-      backgroundColor: tokens.colorNeutralBackground1Hover,
     },
   },
   testimonialQuote: {
@@ -215,10 +165,74 @@ const useStyles = makeStyles({
     fontSize: tokens.fontSizeBase200,
     fontWeight: tokens.fontWeightSemibold,
     color: tokens.colorNeutralForeground1,
+    fontFamily: 'var(--font-plus-jakarta)',
   },
   testimonialRole: {
     fontSize: tokens.fontSizeBase100,
     color: tokens.colorNeutralForeground2,
+  },
+  premiumGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+    gap: tokens.spacingHorizontalL,
+    width: '100%',
+    marginTop: tokens.spacingVerticalL,
+  },
+  premiumCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalM,
+    padding: tokens.spacingHorizontalL,
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: tokens.colorNeutralBackground2,
+    border: `2px solid ${tokens.colorNeutralStroke1}`,
+    position: 'relative',
+    transition: 'all 0.3s ease',
+    ':hover': {
+      transform: 'translateY(-8px)',
+      borderColor: tokens.colorBrandForeground1,
+      boxShadow: tokens.shadow16,
+    },
+  },
+  premiumCardFeatured: {
+    borderColor: tokens.colorBrandForeground1,
+  },
+  premiumBadge: {
+    position: 'absolute',
+    top: '-12px',
+    right: '16px',
+    backgroundColor: tokens.colorBrandForeground1,
+    color: '#fff',
+    padding: '4px 12px',
+    borderRadius: tokens.borderRadiusMedium,
+    fontSize: tokens.fontSizeBase100,
+    fontWeight: tokens.fontWeightSemibold,
+  },
+  premiumTitle: {
+    fontSize: tokens.fontSizeBase500,
+    fontWeight: tokens.fontWeightSemibold,
+    color: tokens.colorNeutralForeground1,
+    fontFamily: 'var(--font-plus-jakarta)',
+  },
+  premiumPrice: {
+    fontSize: '2rem',
+    fontWeight: 700,
+    color: tokens.colorBrandForeground1,
+    fontFamily: 'var(--font-plus-jakarta)',
+  },
+  premiumFeatures: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalM,
+  },
+  premiumFeature: {
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: tokens.spacingHorizontalM,
+  },
+  premiumCheckmark: {
+    color: tokens.colorBrandForeground1,
+    flexShrink: 0,
   },
   faqContainer: {
     width: '100%',
@@ -231,22 +245,86 @@ const useStyles = makeStyles({
   faqItem: {
     display: 'flex',
     flexDirection: 'column',
-    gap: tokens.spacingVerticalM,
-    padding: tokens.spacingHorizontalL,
     borderRadius: tokens.borderRadiusMedium,
     backgroundColor: tokens.colorNeutralBackground2,
     border: `1px solid ${tokens.colorNeutralStroke1}`,
+    overflow: 'hidden',
+    transition: 'all 0.2s ease',
+  },
+  faqHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: tokens.spacingHorizontalL,
+    cursor: 'pointer',
+    userSelect: 'none',
+    backgroundColor: tokens.colorNeutralBackground2,
+    ':hover': {
+      backgroundColor: tokens.colorNeutralBackground1Hover,
+    },
   },
   faqQuestion: {
     fontSize: tokens.fontSizeBase400,
     fontWeight: tokens.fontWeightSemibold,
     color: tokens.colorNeutralForeground1,
-    cursor: 'pointer',
+    fontFamily: 'var(--font-plus-jakarta)',
+  },
+  faqIcon: {
+    display: 'flex',
+    alignItems: 'center',
+    color: tokens.colorBrandForeground1,
   },
   faqAnswer: {
+    padding: tokens.spacingHorizontalL,
+    paddingTop: 0,
     fontSize: tokens.fontSizeBase200,
     color: tokens.colorNeutralForeground2,
     lineHeight: '1.6',
+    borderTop: `1px solid ${tokens.colorNeutralStroke1}`,
+  },
+  founderSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalL,
+    padding: tokens.spacingHorizontalL,
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(236, 72, 153, 0.04) 100%)',
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    width: '100%',
+    maxWidth: '800px',
+  },
+  founderHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: tokens.spacingHorizontalM,
+  },
+  founderAvatar: {
+    width: '60px',
+    height: '60px',
+    borderRadius: '50%',
+    backgroundColor: tokens.colorBrandForeground1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: '#fff',
+    fontSize: '1.5rem',
+    fontWeight: tokens.fontWeightBold,
+  },
+  founderName: {
+    fontSize: tokens.fontSizeBase400,
+    fontWeight: tokens.fontWeightSemibold,
+    color: tokens.colorNeutralForeground1,
+    fontFamily: 'var(--font-plus-jakarta)',
+  },
+  founderTitle: {
+    fontSize: tokens.fontSizeBase200,
+    color: tokens.colorNeutralForeground2,
+  },
+  founderQuote: {
+    fontSize: tokens.fontSizeBase300,
+    color: tokens.colorNeutralForeground1,
+    lineHeight: '1.7',
+    fontStyle: 'italic',
   },
   footer: {
     width: '100%',
@@ -258,9 +336,6 @@ const useStyles = makeStyles({
   footerText: {
     fontSize: tokens.fontSizeBase200,
     color: tokens.colorNeutralForeground2,
-  },
-  ctaButton: {
-    marginTop: tokens.spacingVerticalL,
   },
 })
 
@@ -298,160 +373,102 @@ const testimonials = [
     role: 'Support Lead',
     quote: 'Our team response time improved by 40% with Sagent.',
   },
+  {
+    name: 'David Park',
+    role: 'Sales Director',
+    quote: 'Increased my sales velocity significantly this quarter.',
+  },
+]
+
+const premiumPlans = [
+  {
+    name: 'Starter',
+    price: 'Free',
+    description: 'Perfect for getting started',
+    features: [
+      'Up to 50 messages',
+      'Basic organizing',
+      'Email support',
+      '1 device sync',
+    ],
+  },
+  {
+    name: 'Professional',
+    price: '$9.99',
+    period: '/month',
+    description: 'For power users',
+    featured: true,
+    features: [
+      'Unlimited messages',
+      'Advanced analytics',
+      'Priority support',
+      'Unlimited device sync',
+      'Team collaboration',
+      'Custom categories',
+    ],
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    description: 'For large teams',
+    features: [
+      'Everything in Professional',
+      'Dedicated account manager',
+      'Custom integrations',
+      'Advanced security',
+      'SSO & SAML',
+      'Usage analytics',
+    ],
+  },
 ]
 
 const faqs = [
   {
     question: 'How does Sagent keep my messages secure?',
-    answer: 'All messages are encrypted end-to-end and stored securely on our servers with enterprise-grade security protocols.',
+    answer: 'All messages are encrypted end-to-end and stored securely on our servers with enterprise-grade security protocols. We comply with all major data protection standards including GDPR and SOC 2.',
   },
   {
     question: 'Which platforms does Sagent support?',
-    answer: 'Sagent works with WhatsApp, Slack, Email, SMS, and more. New integrations are added regularly.',
+    answer: 'Sagent works with WhatsApp, Slack, Email, SMS, LinkedIn, and more. New integrations are added regularly based on user feedback.',
   },
   {
     question: 'Can I use Sagent on multiple devices?',
-    answer: 'Yes! Your messages sync seamlessly across all your devices in real-time.',
+    answer: 'Yes! Your messages sync seamlessly across all your devices in real-time. Start on your phone and continue on desktop.',
   },
   {
     question: 'What about privacy?',
-    answer: 'We take privacy seriously. Your data is never shared with third parties and you have full control.',
+    answer: 'We take privacy seriously. Your data is never shared with third parties and you have full control over your information. You can delete your account anytime.',
   },
 ]
 
 export default function FluentLandingPage() {
   const styles = useStyles()
-  const [activeVideo] = useState(0)
+  const [openFaqIndex, setOpenFaqIndex] = useState(0)
 
-  const videos = [
-    'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-    'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-    'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-  ]
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex(openFaqIndex === index ? -1 : index)
+  }
 
   return (
     <div className={styles.container}>
       <Header />
-      <div className={styles.pageContent}>
+
+      <main style={{ flex: 1, width: '100%' }}>
         {/* Hero Section */}
         <section className={styles.heroSection}>
-          <div className={styles.heroBackground}>
-            {videos.map((src, idx) => (
-              <video
-                key={src}
-                src={src}
-                autoPlay={idx === activeVideo}
-                muted
-                loop={videos.length === 1}
-                playsInline
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  opacity: idx === activeVideo ? 1 : 0,
-                  transition: 'opacity 1s ease',
-                  pointerEvents: 'none',
-                }}
-              />
-            ))}
-          </div>
-          <div className={styles.heroOverlay} />
-
-          <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>
-              Send any message in under 10 seconds.
-            </h1>
-          </div>
-        </section>
-
-        {/* Download Section */}
-        <div className={styles.downloadSection}>
-          <div className={styles.downloadButtons}>
-            <Link
-              href="https://play.google.com/store/apps/details?id=com.sagent.app"
-              className={styles.downloadButton}
-            >
-              <Button
-                appearance="primary"
-                icon={<DownloadIcon />}
-                style={{ width: '100%' }}
-              >
-                Get it on Google Play
+          <h1 className={styles.heroTitle}>Send any message in under 10 seconds</h1>
+          <p className={styles.heroDescription}>
+            Save your best messages once. Share them anywhere instantly. Built for sellers, recruiters, and support agents.
+          </p>
+          <div className={styles.ctaButtons}>
+            <Link href="https://play.google.com/store/apps/details?id=com.sagent.app">
+              <Button appearance="primary" size="large" icon={<DownloadIcon />}>
+                Get on Google Play
               </Button>
             </Link>
-            <Button
-              appearance="secondary"
-              icon={<DownloadIcon />}
-              style={{ width: '100%' }}
-              disabled
-            >
-              Download on App Store
+            <Button appearance="secondary" size="large" disabled>
+              Get on App Store
             </Button>
-          </div>
-          <Caption1 className={styles.downloadText}>
-            Available on Android and iOS
-          </Caption1>
-        </div>
-
-        {/* Integrations Section */}
-        <section className={styles.sectionBlock}>
-          <div className={styles.sectionInner}>
-            <Badge
-              icon={
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect
-                    x="1"
-                    y="3"
-                    width="4"
-                    height="6"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    fill="none"
-                  />
-                  <rect
-                    x="7"
-                    y="1"
-                    width="4"
-                    height="8"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    fill="none"
-                  />
-                  <rect x="2" y="4" width="1" height="1" fill="currentColor" />
-                  <rect x="3.5" y="4" width="1" height="1" fill="currentColor" />
-                  <rect x="2" y="5.5" width="1" height="1" fill="currentColor" />
-                  <rect x="3.5" y="5.5" width="1" height="1" fill="currentColor" />
-                  <rect x="8" y="2" width="1" height="1" fill="currentColor" />
-                  <rect x="9.5" y="2" width="1" height="1" fill="currentColor" />
-                  <rect x="8" y="3.5" width="1" height="1" fill="currentColor" />
-                  <rect
-                    x="9.5"
-                    y="3.5"
-                    width="1"
-                    height="1"
-                    fill="currentColor"
-                  />
-                  <rect x="8" y="5" width="1" height="1" fill="currentColor" />
-                  <rect x="9.5" y="5" width="1" height="1" fill="currentColor" />
-                </svg>
-              }
-              text="Integrations"
-            />
-            <Title3 className={styles.sectionTitle}>
-              Works with the apps you already use.
-            </Title3>
-            <Body1 className={styles.sectionDescription}>
-              Share your saved messages to Slack, WhatsApp, Email, and more
-              with a single tap.
-            </Body1>
           </div>
         </section>
 
@@ -459,17 +476,13 @@ export default function FluentLandingPage() {
         <section className={styles.sectionBlock}>
           <div className={styles.sectionInner}>
             <div style={{ width: '100%' }}>
-              <Title3 className={styles.sectionTitle}>
-                Save. Organize. Send.
-              </Title3>
+              <h2 className={styles.sectionTitle}>Save. Organize. Send.</h2>
               <div className={styles.featureGrid}>
                 {features.map((feature) => (
                   <div key={feature.title} className={styles.featureCard}>
                     <div className={styles.featureIcon}>{feature.icon}</div>
-                    <div className={styles.featureTitle}>{feature.title}</div>
-                    <div className={styles.featureText}>
-                      {feature.description}
-                    </div>
+                    <h3 className={styles.featureTitle}>{feature.title}</h3>
+                    <p className={styles.featureText}>{feature.description}</p>
                   </div>
                 ))}
               </div>
@@ -481,9 +494,7 @@ export default function FluentLandingPage() {
         <section className={styles.sectionBlock}>
           <div className={styles.sectionInner}>
             <div style={{ width: '100%' }}>
-              <Title3 className={styles.sectionTitle}>
-                Loved by sales professionals
-              </Title3>
+              <h2 className={styles.sectionTitle}>Loved by professionals</h2>
               <div className={styles.testimonialGrid}>
                 {testimonials.map((testimonial, idx) => (
                   <div key={idx} className={styles.testimonialCard}>
@@ -505,22 +516,100 @@ export default function FluentLandingPage() {
           </div>
         </section>
 
+        {/* Pricing Section */}
+        <section className={styles.sectionBlock}>
+          <div className={styles.sectionInner}>
+            <div style={{ width: '100%' }}>
+              <h2 className={styles.sectionTitle}>Simple, transparent pricing</h2>
+              <p className={styles.sectionDescription}>
+                Choose the perfect plan for your needs. Always flexible to scale.
+              </p>
+              <div className={styles.premiumGrid}>
+                {premiumPlans.map((plan, idx) => (
+                  <div
+                    key={idx}
+                    className={mergeClasses(
+                      styles.premiumCard,
+                      plan.featured && styles.premiumCardFeatured
+                    )}
+                  >
+                    {plan.featured && <div className={styles.premiumBadge}>Popular</div>}
+                    <h3 className={styles.premiumTitle}>{plan.name}</h3>
+                    <div>
+                      <div className={styles.premiumPrice}>
+                        {plan.price}
+                        {plan.period && <span style={{ fontSize: '1rem', fontWeight: 400 }}>{plan.period}</span>}
+                      </div>
+                      <p className={styles.featureText}>{plan.description}</p>
+                    </div>
+                    <div className={styles.premiumFeatures}>
+                      {plan.features.map((feature, fIdx) => (
+                        <div key={fIdx} className={styles.premiumFeature}>
+                          <div className={styles.premiumCheckmark}>
+                            <CheckIcon />
+                          </div>
+                          <span className={styles.featureText}>{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <Button
+                      appearance={plan.featured ? 'primary' : 'secondary'}
+                      style={{ marginTop: tokens.spacingVerticalL, width: '100%' }}
+                    >
+                      Get Started
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Founder Note Section */}
+        <section className={styles.sectionBlock}>
+          <div className={styles.sectionInner}>
+            <div style={{ width: '100%' }}>
+              <h2 className={styles.sectionTitle}>A note from our founder</h2>
+              <div className={styles.founderSection}>
+                <div className={styles.founderHeader}>
+                  <div className={styles.founderAvatar}>B</div>
+                  <div>
+                    <div className={styles.founderName}>Brian Kibeti</div>
+                    <div className={styles.founderTitle}>Founder & CEO, Sagent</div>
+                  </div>
+                </div>
+                <p className={styles.founderQuote}>
+                  I built Sagent because I was tired of spending hours every day typing the same messages. After selling over $2M in deals, I realized 70% of my time was copy-pasting messages. That's when I knew there had to be a better way. Today, Sagent helps thousands of professionals save time and close more deals. We're just getting started.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FAQ Section */}
         <section className={styles.sectionBlock}>
           <div className={styles.sectionInner}>
             <div style={{ width: '100%' }}>
-              <Title3 className={styles.sectionTitle}>
-                Frequently Asked Questions
-              </Title3>
+              <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
               <div className={styles.faqContainer}>
                 {faqs.map((faq, idx) => (
                   <div key={idx} className={styles.faqItem}>
-                    <div className={styles.faqQuestion}>
-                      {faq.question}
+                    <div
+                      className={styles.faqHeader}
+                      onClick={() => toggleFaq(idx)}
+                    >
+                      <h3 className={styles.faqQuestion}>{faq.question}</h3>
+                      <div className={styles.faqIcon}>
+                        {openFaqIndex === idx ? (
+                          <MinusIcon />
+                        ) : (
+                          <PlusIcon />
+                        )}
+                      </div>
                     </div>
-                    <div className={styles.faqAnswer}>
-                      {faq.answer}
-                    </div>
+                    {openFaqIndex === idx && (
+                      <div className={styles.faqAnswer}>{faq.answer}</div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -531,12 +620,10 @@ export default function FluentLandingPage() {
         {/* CTA Section */}
         <section className={styles.sectionBlock}>
           <div className={styles.sectionInner}>
-            <Title3 className={styles.sectionTitle}>
-              Ready to send faster?
-            </Title3>
-            <Body1 className={styles.sectionDescription}>
+            <h2 className={styles.sectionTitle}>Ready to send faster?</h2>
+            <p className={styles.sectionDescription}>
               Download Sagent today and start saving time on every message.
-            </Body1>
+            </p>
             <div
               style={{
                 display: 'flex',
@@ -547,7 +634,9 @@ export default function FluentLandingPage() {
               }}
             >
               <Link href="https://play.google.com/store/apps/details?id=com.sagent.app">
-                <Button appearance="primary">Get on Google Play</Button>
+                <Button appearance="primary" icon={<DownloadIcon />}>
+                  Get on Google Play
+                </Button>
               </Link>
               <Button appearance="secondary" disabled>
                 Get on App Store
@@ -559,9 +648,9 @@ export default function FluentLandingPage() {
         {/* Footer */}
         <footer className={styles.footer}>
           <div style={{ maxWidth: '800px', marginLeft: 'auto', marginRight: 'auto' }}>
-            <Caption1 className={styles.footerText}>
+            <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>
               © 2024 Sagent. All rights reserved.
-            </Caption1>
+            </div>
             <div
               style={{
                 display: 'flex',
@@ -572,26 +661,26 @@ export default function FluentLandingPage() {
               }}
             >
               <Link href="#" style={{ textDecoration: 'none' }}>
-                <Caption1 style={{ color: tokens.colorBrandForeground1, cursor: 'pointer' }}>
+                <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorBrandForeground1, cursor: 'pointer' }}>
                   Privacy
-                </Caption1>
+                </div>
               </Link>
-              <Caption1 style={{ color: tokens.colorNeutralForeground2 }}>•</Caption1>
+              <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>•</div>
               <Link href="#" style={{ textDecoration: 'none' }}>
-                <Caption1 style={{ color: tokens.colorBrandForeground1, cursor: 'pointer' }}>
+                <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorBrandForeground1, cursor: 'pointer' }}>
                   Terms
-                </Caption1>
+                </div>
               </Link>
-              <Caption1 style={{ color: tokens.colorNeutralForeground2 }}>•</Caption1>
+              <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }}>•</div>
               <Link href="#" style={{ textDecoration: 'none' }}>
-                <Caption1 style={{ color: tokens.colorBrandForeground1, cursor: 'pointer' }}>
+                <div style={{ fontSize: tokens.fontSizeBase200, color: tokens.colorBrandForeground1, cursor: 'pointer' }}>
                   Contact
-                </Caption1>
+                </div>
               </Link>
             </div>
           </div>
         </footer>
-      </div>
+      </main>
     </div>
   )
 }
