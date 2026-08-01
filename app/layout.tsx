@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Instrument_Serif, Onest } from "next/font/google"
 import { defaultDescription, iconPath, ogImage, ogImagePath, siteName, siteUrl, themeColor, absoluteUrl } from "@/lib/seo"
+import { Providers } from "./providers"
 import "./globals.css"
 
 const onest = Onest({
@@ -171,7 +172,9 @@ export default function RootLayout({
           <div className="absolute top-[20%] right-[-10%] w-[30%] h-[50%] rounded-full bg-[#EC4899]/5 blur-[120px]" />
           <div className="absolute bottom-[-10%] left-[20%] w-[50%] h-[40%] rounded-full bg-[#3B82F6]/5 blur-[120px]" />
         </div>
-        {children}
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   )

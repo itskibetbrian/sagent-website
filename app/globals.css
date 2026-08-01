@@ -5,8 +5,8 @@
 
 :root {
   --background: #EDE9F6;
-  --brand: #a175fb;
-  --brand-soft: rgba(161, 117, 251, 0.15);
+  --brand: #7C3AED;
+  --brand-soft: rgba(124, 58, 237, 0.15);
   --background-soft: #E8DFF4;
   --background-muted: rgba(237, 233, 246, 0.5);
   --background-badge: rgba(237, 233, 246, 0.8);
@@ -44,6 +44,11 @@
   --sidebar-ring: oklch(0.708 0 0);
   --font-onest: "Onest", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-instrument-serif: "Instrument Serif", ui-serif, serif;
+}
+
+/* Override Fluent UI default fonts to use your custom fonts */
+:where(html) {
+  font-family: var(--font-onest) !important;
 }
 
 @theme inline {
