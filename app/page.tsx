@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import FluentLandingPage from "@/components/fluent-landing-page"
+import CarbonLandingPage from "@/components/carbon-landing-page"
 import { createPageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = createPageMetadata({
@@ -10,5 +10,5 @@ export const metadata: Metadata = createPageMetadata({
 })
 
 export default function HomePage() {
-  return <FluentLandingPage />
+  return <CarbonLandingPage />
 }

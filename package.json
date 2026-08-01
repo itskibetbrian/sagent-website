@@ -10,6 +10,9 @@
     "start": "next start"
   },
   "dependencies": {
+    "@carbon/icons-react": "^11.85.0",
+    "@carbon/react": "^1.113.0",
+    "@carbon/styles": "^1.112.0",
     "@fluentui/react-components": "^9.74.4",
     "@fluentui/react-icons": "^2.0.334",
     "@hookform/resolvers": "^3.10.0",
