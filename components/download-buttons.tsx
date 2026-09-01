@@ -74,7 +74,7 @@ export function DownloadButtons({ size = "md", className = "" }: DownloadButtons
           <path d="M16.365 12.763c-.027-3.12 2.55-4.635 2.666-4.71-1.455-2.127-3.717-2.417-4.516-2.447-1.916-.194-3.742 1.132-4.713 1.132-.975 0-2.475-1.105-4.067-1.075-2.088.031-4.017 1.212-5.088 3.075-2.163 3.759-.556 9.32 1.558 12.374 1.035 1.495 2.267 3.175 3.883 3.115 1.562-.062 2.152-1.006 4.04-1.006 1.886 0 2.42 1.006 4.076.97 1.677-.03 2.744-1.52 3.775-3.017 1.192-1.726 1.683-3.407 1.708-3.493-.038-.015-3.275-1.254-3.302-4.918zM13.24 3.675C14.087 2.647 14.664 1.23 14.5 0c-1.22.051-2.697.814-3.573 1.839C10.12 2.804 9.443 4.25 9.636 5.454c1.363.106 2.754-.694 3.604-1.779z" fill="white"/>
         </svg>
         <div className="flex flex-col items-start">
-          <span className="text-white/70 text-[9px] font-normal leading-none tracking-wide uppercase">Download on the</span>
+          <span className="text-white/70 text-[9px] font-normal leading-none tracking-wide">Download on</span>
           <span className="text-white text-[15px] font-semibold leading-tight tracking-tight">App Store</span>
         </div>
       </button>
