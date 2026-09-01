@@ -31,7 +31,7 @@ export function Header() {
         <div className="pointer-events-none absolute left-0 top-6 h-0 w-full border-t border-[rgba(55,50,47,0.12)] shadow-[0px_1px_0px_white] sm:top-7 md:top-8 lg:top-[42px]" />
 
         <div className="relative z-30 flex h-10 w-full max-w-[min(700px,calc(100%-2rem))] items-center justify-between rounded-[50px] bg-[#EDE9F6] px-3 py-1.5 shadow-[0px_0px_0px_2px_white] backdrop-blur-sm sm:h-11 sm:overflow-hidden sm:px-4 md:h-12 md:pr-3">
-          <div className="flex min-w-0 items-center justify-center">
+          <div className="flex min-w-0 items-center">
             <Link
               href="/"
               onClick={(e) => {
@@ -44,19 +44,19 @@ export function Header() {
             >
               Sagent
             </Link>
-            <nav
-              className="hidden flex-row items-start justify-start gap-2 pl-3 sm:flex sm:gap-3 md:gap-4 md:pl-5 lg:pl-5"
-              aria-label="Main navigation"
-            >
-              {navItems.map((item) => (
-                <a key={item.href} href={item.href} className={navLinkClass}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
           </div>
 
-          {/* Desktop login removed */}
+          {/* Desktop nav — right side */}
+          <nav
+            className="hidden flex-row items-center gap-2 sm:flex sm:gap-3 md:gap-4"
+            aria-label="Main navigation"
+          >
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} className={navLinkClass}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
           {/* Mobile menu */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>

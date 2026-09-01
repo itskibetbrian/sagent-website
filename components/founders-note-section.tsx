@@ -61,7 +61,7 @@ export default function FoundersNoteSection() {
             If you send the same messages every day, Sagent was made for you.
           </p>
         </div>
-        <div className="flex flex-col items-start gap-1 mt-4 border-t border-[rgba(55,50,47,0.08)] pt-4">
+        <div className="flex flex-col items-start gap-1 mt-4 border-t border-[rgba(55,50,47,0.20)] pt-4">
           <div className="text-[#37322F] text-sm font-semibold font-sans">Victor</div>
           <div className="text-[#605A57] text-xs font-normal font-sans">Founder of Sagent</div>
         </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
 
 import Link from "next/link"
 import SagentSaveOrganizeSend from "@/components/sagent-save-organize-send"
@@ -16,13 +16,14 @@ import { Header } from "@/components/header"
 import { SagentHomeSections } from "@/components/sagent-marketing-sections"
 import WebPricing from "@/components/web-pricing"
 import FoundersNoteSection from "@/components/founders-note-section"
-import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import { SpotlightCard } from "@/components/ui/spotlight-card"
+import { DownloadButtons } from "@/components/download-buttons"
+import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
 // Reusable Badge Component
 function Badge({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
-    <div className="px-[14px] py-[6px] bg-white shadow-[0px_0px_0px_4px_rgba(55,50,47,0.05)] overflow-hidden rounded-[90px] flex justify-start items-center gap-[8px] border border-[rgba(2,6,23,0.08)] shadow-xs">
+    <div className="px-[14px] py-[6px] bg-white shadow-[0px_1px_3px_rgba(55,50,47,0.10)] overflow-hidden rounded-[90px] flex justify-start items-center gap-[8px] border border-[rgba(55,50,47,0.18)]">
       <div className="w-[14px] h-[14px] relative overflow-hidden flex items-center justify-center">{icon}</div>
       <div className="text-center flex justify-center flex-col text-[#37322F] text-xs font-medium leading-3 font-sans">
         {text}
@@ -32,76 +33,52 @@ function Badge({ icon, text }: { icon: React.ReactNode; text: string }) {
 }
 
 export default function LandingPage() {
-  const [activeVideo, setActiveVideo] = useState(0)
-  const videos = [
-    "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-    "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-  ]
-
   return (
     <div className="page-shell">
       <Header />
       <div className="page-container-bordered min-h-screen relative">
           {/* Side borders — desktop only */}
-          <div className="hidden lg:block w-[1px] h-full absolute left-0 top-0 bg-[rgba(55,50,47,0.12)] shadow-[1px_0px_0px_white] z-0 pointer-events-none" />
-          <div className="hidden lg:block w-[1px] h-full absolute right-0 top-0 bg-[rgba(55,50,47,0.12)] shadow-[1px_0px_0px_white] z-0 pointer-events-none" />
+          <div className="hidden lg:block w-[1px] h-full absolute left-0 top-0 bg-[rgba(55,50,47,0.18)] shadow-[1px_0px_0px_white] z-0 pointer-events-none" />
+          <div className="hidden lg:block w-[1px] h-full absolute right-0 top-0 bg-[rgba(55,50,47,0.18)] shadow-[1px_0px_0px_white] z-0 pointer-events-none" />
 
           <div className="w-full flex flex-col items-stretch gap-4 sm:gap-6 md:gap-8 lg:gap-12 relative z-10">
             {/* Start sending faster today CTA Section */}
-            <section className="w-full relative overflow-hidden min-h-[85vh] flex items-center justify-center pt-32 pb-8 sm:pt-36 sm:pb-12">
+            <section className="w-full relative overflow-hidden min-h-[60vh] sm:min-h-[75vh] md:min-h-[85vh] flex items-center justify-center pt-24 pb-8 sm:pt-36 sm:pb-12">
               {/* Background Video Player */}
               <div className="absolute inset-0 w-full h-full z-0 bg-black">
-                {videos.map((src, idx) => (
-                  <video
-                    key={src}
-                    src={src}
-                    autoPlay={idx === activeVideo}
-                    muted
-                    loop={videos.length === 1}
-                    playsInline
-                    onEnded={() => setActiveVideo((prev) => (prev + 1) % videos.length)}
-                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                      idx === activeVideo ? "opacity-100" : "opacity-0"
-                    }`}
-                    style={{ pointerEvents: "none" }}
-                  />
-                ))}
-                {/* Deep dark overlay for high text contrast */}
-                <div className="absolute inset-0 bg-black/60" />
-                {/* Gradient overlay to blend with the rest of the page */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-white" />
+                <video
+                  src="/video_2026-09-01_13-30-04.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
+                  style={{ pointerEvents: "none" }}
+                />
+                {/* Minimal overlay — just enough for the bottom gradient merge */}
+                <div className="absolute inset-0 bg-black/20" />
+                {/* Gradient overlay — soft bottom fade into page */}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent via-60% to-white/60" />
               </div>
 
-              <div className="w-full max-w-3xl relative z-10 px-4 sm:px-6 mb-24">
-                  <div className="flex flex-col justify-center items-center gap-6">
-                    <h1 className="text-center text-white text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight drop-shadow-xl">
-                      Send any message in under 10 seconds.
+              <div className="w-full max-w-3xl relative z-10 px-4 sm:px-6 mb-12">
+                  <div className="flex flex-col justify-center items-center gap-5">
+                    <h1
+                      className="text-center text-white text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight"
+                      style={{ textShadow: "0 2px 24px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,1), 0 8px 48px rgba(0,0,0,0.7)" }}
+                    >
+                      Stop retyping.<br className="hidden sm:block" /> Start sending.
                     </h1>
+                    <p
+                      className="text-center text-white/90 text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-xl"
+                      style={{ textShadow: "0 1px 12px rgba(0,0,0,0.9), 0 2px 24px rgba(0,0,0,0.7)" }}
+                    >
+                      Save your best messages once. Send them to WhatsApp, Email, or any app in one tap.
+                    </p>
+                    <DownloadButtons size="lg" />
                   </div>
               </div>
             </section>
-
-            {/* App Download Buttons (Immediately below Hero) */}
-            <div className="w-full flex flex-col items-center gap-3 py-10 px-4 border-b border-[rgba(55,50,47,0.12)] bg-white/20 backdrop-blur-sm">
-              <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3.5 w-full max-w-md sm:max-w-none">
-                <Link
-                  href="https://play.google.com/store/apps/details?id=com.sagent.app"
-                  className="h-12 px-8 py-[10px] w-full sm:w-auto relative text-white overflow-hidden rounded-full flex justify-center items-center hover:scale-[1.02] transition-all duration-300 font-semibold text-sm bg-brand border border-brand/50"
-                >
-                  Get it on Google Play
-                </Link>
-                <button
-                  type="button"
-                  className="h-12 px-8 py-[10px] w-full sm:w-auto bg-white shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center hover:text-primary hover:border-primary hover:shadow-[0_4px_15px_rgba(124,58,237,0.2)] hover:scale-[1.02] transition-all duration-300 border border-[rgba(55,50,47,0.12)] text-[#37322F] text-sm font-semibold cursor-default opacity-90"
-                >
-                  Download on App Store
-                </button>
-              </div>
-              <div className="text-center text-[#605A57] text-xs font-normal font-sans">
-                Available on Android and iOS
-              </div>
-            </div>
 
             {/* Social Proof Section */}
             <ScrollReveal delay={0.2} className="section-block">
@@ -236,7 +213,7 @@ export default function LandingPage() {
                     {Array.from({ length: 200 }).map((_, i) => (
                       <div
                         key={i}
-                        className="self-stretch h-3 sm:h-4 rotate-[-45deg] origin-top-left outline outline-[0.5px] outline-[rgba(3,7,18,0.08)] outline-offset-[-0.25px]"
+                        className="self-stretch h-3 sm:h-4 rotate-[-45deg] origin-top-left outline outline-[0.5px] outline-[rgba(55,50,47,0.14)] outline-offset-[-0.25px]"
                       />
                     ))}
                   </div>
@@ -356,7 +333,7 @@ export default function LandingPage() {
                     {Array.from({ length: 200 }).map((_, i) => (
                       <div
                         key={i}
-                        className="self-stretch h-3 sm:h-4 rotate-[-45deg] origin-top-left outline outline-[0.5px] outline-[rgba(3,7,18,0.08)] outline-offset-[-0.25px]"
+                        className="self-stretch h-3 sm:h-4 rotate-[-45deg] origin-top-left outline outline-[0.5px] outline-[rgba(55,50,47,0.14)] outline-offset-[-0.25px]"
                       />
                     ))}
                   </div>
@@ -375,35 +352,15 @@ export default function LandingPage() {
             </ScrollReveal>
 
             {/* Pricing Section */}
-            <ScrollReveal id="pricing" className="w-full border-b border-[rgba(55,50,47,0.12)] flex flex-col justify-center items-center">
+            <ScrollReveal id="pricing" className="w-full border-b border-[rgba(55,50,47,0.18)] flex flex-col justify-center items-center">
               <div className="section-block-inner max-w-2xl pt-12 pb-6">
                 <div className="w-full text-center flex justify-center flex-col text-[#49423D] text-3xl md:text-5xl font-semibold leading-tight md:leading-[1.15] font-sans tracking-tight text-balance">
                   Use it for free now. Try Pro later if you are a power user.
                 </div>
               </div>
               <WebPricing />
-              <div className="w-full flex flex-col items-center gap-3 py-8 px-4">
-                <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 w-full max-w-md sm:max-w-none">
-                  <Link
-                    href="https://play.google.com/store/apps/details?id=com.sagent.app"
-                    className="h-10 px-8 py-[6px] w-full sm:w-auto relative bg-[#37322F] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset] overflow-hidden rounded-full flex justify-center items-center hover:bg-primary hover:shadow-[0_0_20px_rgba(124,58,237,0.4)] hover:scale-[1.02] transition-all duration-300"
-                  >
-                    <span className="flex flex-col justify-center text-white text-[13px] font-medium leading-5 font-sans">
-                      Get it on Google Play
-                    </span>
-                  </Link>
-                  <button
-                      type="button"
-                      className="h-10 px-8 py-[6px] w-full sm:w-auto bg-white shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center hover:text-primary hover:border-primary hover:shadow-[0_4px_15px_rgba(124,58,237,0.2)] hover:scale-[1.02] transition-all duration-300 border border-[rgba(55,50,47,0.12)] cursor-default opacity-90"
-                    >
-                      <span className="flex flex-col justify-center text-[#37322F] text-[13px] font-medium leading-5 font-sans">
-                        Download on App Store
-                      </span>
-                  </button>
-                </div>
-                <div className="text-center text-[#605A57] text-xs font-normal leading-5 font-sans">
-                  Available on Android and iOS
-                </div>
+              <div className="w-full flex justify-center py-8 px-4">
+                <DownloadButtons size="sm" />
               </div>
             </ScrollReveal>
 

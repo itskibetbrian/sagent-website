@@ -84,7 +84,7 @@ export default function FAQSection() {
               const isOpen = openItem === index
 
               return (
-                <div key={index} className="w-full border-b border-[rgba(73,66,61,0.16)] overflow-hidden">
+                <div key={index} className="w-full border-b border-[rgba(55,50,47,0.18)] overflow-hidden">
                   <button
                     onClick={() => toggleItem(index)}
                     className="w-full px-5 py-[18px] flex justify-between items-center gap-5 text-left hover:bg-brand/10 transition-colors duration-200"
