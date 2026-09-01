@@ -90,7 +90,7 @@ export default function FooterSection() {
                 href="#faq"
                 className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand"
               >
-                FAQ
+                FAQs
               </a>
             </div>
           </div>
