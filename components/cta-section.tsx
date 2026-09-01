@@ -7,7 +7,7 @@ export default function CTASection() {
   return (
     <div id="contact" className="w-full relative overflow-hidden flex flex-col justify-center items-center gap-2">
       {/* Content */}
-      <div className="section-block-inner max-w-xl border-t border-b border-[rgba(55,50,47,0.12)] relative z-10">
+      <div className="section-block-inner max-w-xl border-t border-b border-[rgba(55,50,47,0.22)] relative z-10">
         <div className="absolute inset-0 w-full h-full overflow-hidden">
           <div className="w-full h-full relative">
             {Array.from({ length: 300 }).map((_, i) => (
@@ -46,7 +46,7 @@ export default function CTASection() {
                 </button>
               </ContactModal>
               <div className="text-center text-[#605A57] text-xs font-normal leading-5 font-sans">
-                No credit card &middot; No setup &middot; Available on Android and iOS
+                No credit card &middot; No setup
               </div>
             </div>
           </div>

@@ -29,10 +29,11 @@
   --surface-tinted: #F5F2F9;                   /* light purple-tinted input area */
 
   /* ─── Semantic border tokens ───────────────────────────────────────────── */
-  --border-warm:  rgba(55, 50, 47, 0.12); /* primary section / card divider  */
-  --border-warm-strong: rgba(55, 50, 47, 0.20); /* stronger variant on hover  */
-  --border-card:  #E0DEDB;                /* active card border               */
-  --border-input: #B0AAA5;                /* form input border                */
+  --border-warm:        rgba(55, 50, 47, 0.18); /* section / layout dividers      */
+  --border-warm-strong: rgba(55, 50, 47, 0.30); /* hover / emphasis variant       */
+  --border-card:        #D4D1CE;                /* card edges — crisp warm grey   */
+  --border-card-hover:  #B8B3AE;                /* card border on hover           */
+  --border-input:       #B0AAA5;                /* form input border              */
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -215,11 +216,11 @@
   }
 
   .page-container-bordered {
-    @apply w-full max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col border-x border-[rgba(55,50,47,0.12)];
+    @apply w-full max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col border-x border-[rgba(55,50,47,0.18)];
   }
 
   .section-block {
-    @apply w-full flex flex-col items-stretch border-b border-[rgba(55,50,47,0.12)];
+    @apply w-full flex flex-col items-stretch border-b border-[rgba(55,50,47,0.18)];
   }
 
   .section-block-inner {

@@ -54,7 +54,7 @@ export function SpotlightCard({
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-3xl border border-white/40 shadow-sm transition-all duration-300 hover:shadow-md hover:border-white/60 ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-[#D4D1CE] shadow-[0px_1px_4px_rgba(55,50,47,0.08)] transition-all duration-300 hover:border-[#B8B3AE] hover:shadow-[0px_4px_16px_rgba(55,50,47,0.12)] ${className}`}
     >
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-300"

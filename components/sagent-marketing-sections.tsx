@@ -3,6 +3,7 @@
 import Link from "next/link"
 import type React from "react"
 import { useState } from "react"
+import { DownloadButtons } from "@/components/download-buttons"
 import { LinkifiedText } from "./linkified-text"
 import FooterSection from "./footer-section"
 import { Header } from "./header"
@@ -252,27 +253,7 @@ export function SagentHomeSections() {
                 Free to download. No account needed.
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 w-full max-w-md sm:max-w-none">
-              <Link
-                href="https://play.google.com/store/apps/details?id=com.sagent.app"
-                className="h-10 px-8 py-[6px] w-full sm:w-auto relative bg-[#37322F] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset] overflow-hidden rounded-full flex justify-center items-center"
-              >
-                <span className="flex flex-col justify-center text-white text-[13px] font-medium leading-5 font-sans">
-                  Get it on Google Play
-                </span>
-              </Link>
-              <button
-                type="button"
-                className="h-10 px-8 py-[6px] w-full sm:w-auto bg-white shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center cursor-default opacity-90"
-              >
-                <span className="flex flex-col justify-center text-[#37322F] text-[13px] font-medium leading-5 font-sans">
-                  Download on App Store
-                </span>
-              </button>
-            </div>
-            <div className="text-center text-[#605A57] text-xs font-normal leading-5 font-sans">
-              Available on Android and iOS
-            </div>
+            <DownloadButtons size="md" />
         </div>
       </section>
     </>
