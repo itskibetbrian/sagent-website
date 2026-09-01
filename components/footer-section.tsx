@@ -67,7 +67,7 @@ export default function FooterSection() {
         </div>
 
         {/* Right Section - Navigation Links */}
-        <div className="grid w-full grid-cols-3 gap-x-3 gap-y-4 px-4 sm:gap-x-6 sm:gap-y-6 md:gap-x-8 md:px-8 lg:w-auto lg:gap-12 lg:justify-items-end">
+        <div className="grid w-full grid-cols-2 gap-x-3 gap-y-4 px-4 sm:gap-x-6 sm:gap-y-6 md:gap-x-8 md:px-8 lg:w-auto lg:gap-12 lg:justify-items-end">
           {/* Product Column */}
           <div className="flex min-w-0 flex-col items-start justify-start gap-2 sm:gap-3">
             <div className="text-[rgba(73,66,61,0.50)] text-[10px] sm:text-xs md:text-sm font-medium leading-4 sm:leading-5 font-sans uppercase tracking-wide">
@@ -86,12 +86,12 @@ export default function FooterSection() {
               >
                 Pricing
               </a>
-              <div className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand cursor-pointer">
-                Features
-              </div>
-              <div className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand cursor-pointer">
-                Security
-              </div>
+              <a
+                href="#faq"
+                className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand"
+              >
+                FAQ
+              </a>
             </div>
           </div>
 
@@ -101,12 +101,6 @@ export default function FooterSection() {
               Company
             </div>
             <div className="flex flex-col items-start justify-start gap-2 sm:gap-3">
-              <div className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand cursor-pointer">
-                About us
-              </div>
-              <div className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand cursor-pointer">
-                Careers
-              </div>
               <ContactModal>
                 <button
                   type="button"
@@ -115,30 +109,6 @@ export default function FooterSection() {
                   Contact
                 </button>
               </ContactModal>
-              <div className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand cursor-pointer">
-                Team
-              </div>
-            </div>
-          </div>
-
-          {/* Resources Column */}
-          <div className="flex min-w-0 flex-col items-start justify-start gap-2 sm:gap-3">
-            <div className="text-[rgba(73,66,61,0.50)] text-[10px] sm:text-xs md:text-sm font-medium leading-4 sm:leading-5 font-sans uppercase tracking-wide">
-              Resources
-            </div>
-            <div className="flex flex-col items-start justify-start gap-2 sm:gap-3">
-              <Link
-                href="/blog"
-                className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand"
-              >
-                Blog
-              </Link>
-              <Link
-                href="/help"
-                className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand"
-              >
-                Help
-              </Link>
               <Link
                 href="/terms"
                 className="text-[#49423D] text-xs sm:text-sm font-normal leading-4 sm:leading-5 font-sans transition-colors hover:text-brand"
@@ -153,6 +123,8 @@ export default function FooterSection() {
               </Link>
             </div>
           </div>
+
+
         </div>
       </div>
 
