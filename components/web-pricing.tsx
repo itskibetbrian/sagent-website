@@ -180,7 +180,7 @@ export default function WebPricing() {
                 className={`self-stretch overflow-hidden transition-all duration-300 h-full ${
                   highlighted
                     ? "!bg-black border-[rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(124,58,237,0.2)]"
-                    : "!bg-white border-[rgba(55,50,47,0.12)] shadow-[0px_2px_8px_rgba(55,50,47,0.06)] hover:border-[rgba(55,50,47,0.22)] hover:shadow-[0px_4px_20px_rgba(55,50,47,0.10)]"
+                    : "!bg-white border-[rgba(55,50,47,0.12)] shadow-[0px_2px_8px_rgba(55,50,47,0.06)] hover:border-[rgba(55,50,47,0.22)] hover:shadow-[0px_4px_20px_rgba(55,50,47,0.10)] hidden md:flex"
                 }`}
               >
                 <div className="flex flex-col justify-start items-start gap-10 h-full w-full px-6 py-6 relative z-10">

@@ -70,7 +70,7 @@ export default function FAQSection() {
         {/* Left Column - Header */}
         <div className="w-full lg:flex-1 flex flex-col justify-center items-start gap-4 lg:py-5">
           <div className="w-full flex flex-col justify-center text-[#49423D] font-semibold leading-tight md:leading-[44px] font-sans text-4xl tracking-tight">
-            FAQ
+            FAQs
           </div>
           <div className="w-full text-[#605A57] text-base font-normal leading-7 font-sans">
             Everything you need to know about Sagent, answered.
