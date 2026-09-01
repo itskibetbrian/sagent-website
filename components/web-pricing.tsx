@@ -126,7 +126,23 @@ export default function WebPricing() {
     <>
       <section className="w-full flex flex-col border-b border-[rgba(55,50,47,0.12)]">
         {/* Billing toggle */}
-        <div className="self-stretch px-6 md:px-12 pt-8 flex justify-center">
+        <div className="self-stretch px-6 md:px-12 pt-8 flex flex-col items-center gap-3">
+          {/* "Save 25%" badge — floats above the toggle, fades in when yearly is active */}
+          <div
+            className={`transition-all duration-300 ${
+              billingInterval === "yearly"
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 -translate-y-1 pointer-events-none"
+            }`}
+          >
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <path d="M2 5.5L4 7.5L8 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Save 25% with yearly
+            </span>
+          </div>
+
           <div className="inline-flex items-center bg-white rounded-full p-1 shadow-[0px_1px_2px_rgba(55,50,47,0.12)] border border-[rgba(55,50,47,0.08)]">
             <button
               onClick={() => setBillingInterval("monthly")}
@@ -140,16 +156,13 @@ export default function WebPricing() {
             </button>
             <button
               onClick={() => setBillingInterval("yearly")}
-              className={`px-5 py-2 rounded-full text-sm font-medium font-sans transition-all duration-300 relative ${
+              className={`px-5 py-2 rounded-full text-sm font-medium font-sans transition-all duration-300 ${
                 billingInterval === "yearly"
                   ? "bg-[#37322F] text-white shadow-sm"
                   : "text-[#605A57] hover:text-[#37322F]"
               }`}
             >
               Yearly
-              <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-green-100 text-green-700">
-                Save 25%
-              </span>
             </button>
           </div>
         </div>
@@ -163,11 +176,11 @@ export default function WebPricing() {
             return (
               <SpotlightCard
                 key={plan.key}
-                spotlightColor={highlighted ? "rgba(255, 255, 255, 0.15)" : "rgba(124, 58, 237, 0.15)"}
+                spotlightColor={highlighted ? "rgba(255, 255, 255, 0.15)" : "rgba(124, 58, 237, 0.10)"}
                 className={`self-stretch overflow-hidden transition-all duration-300 h-full ${
                   highlighted
                     ? "!bg-black border-[rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(124,58,237,0.2)]"
-                    : "glass hover:border-[#37322F]/20"
+                    : "!bg-white border-[rgba(55,50,47,0.12)] shadow-[0px_2px_8px_rgba(55,50,47,0.06)] hover:border-[rgba(55,50,47,0.22)] hover:shadow-[0px_4px_20px_rgba(55,50,47,0.10)]"
                 }`}
               >
                 <div className="flex flex-col justify-start items-start gap-10 h-full w-full px-6 py-6 relative z-10">

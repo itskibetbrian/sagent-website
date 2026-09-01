@@ -21,40 +21,24 @@ const faqData: FAQItem[] = [
     answer: "Anyone who sends the same messages repeatedly — sales reps, recruiters, customer support agents, real estate agents, freelancers, and small business owners. If you type the same thing more than once, Sagent saves you time.",
   },
   {
-    question: "Does it work in WhatsApp?",
-    answer: "Yes. Sagent lives in your share sheet and works in WhatsApp, Gmail, LinkedIn, SMS, and any app that uses the standard share function. Open Sagent › tap on message › select WhatsApp › send.",
-  },
-  {
     question: "Is my data safe and private?",
-    answer: "Yes. The free tier and message templates remain fully local with no account needed. Pro subscribers sign in with Google solely to verify their subscription—no other data is collected.",
-  },
-  {
-    question: "Does Sagent work on iPhone?",
-    answer: "Yes. Available on both Android and iOS.",
+    answer: "Yes. Your message templates are stored locally on your device — Sagent never reads, accesses, or transmits your conversations. Pro subscribers sign in with Google solely to verify their subscription; no other data is collected.",
   },
   {
     question: "Do I need to create an account?",
-    answer: "Not to start. You can download and start immediately. An account is only required if you upgrade to Pro to protect your subscription.",
+    answer: "Not to start. Download and use Sagent immediately for free. An account is only required if you upgrade to Pro.",
   },
   {
     question: "What is the difference between Free and Pro?",
-    answer: "The Free plan gives you 50 message sends per month, smart folders, favourites, and the share sheet integration. Pro unlocks unlimited sends, removes the 'Sent via Sagent' watermark, and provides priority support — all for $8.99/month or $80.99/year.",
+    answer: "Free gives you 50 sends per month, smart folders, and share sheet access. Pro unlocks unlimited sends, removes the 'Sent via Sagent' watermark, and adds priority support — $8.99/month or $80.99/year.",
   },
   {
     question: "What happens when I hit 50 free sends?",
     answer: "Upgrade to Pro for unlimited sends. Or wait — your count resets every month.",
   },
   {
-    question: "Can I organize my messages into folders?",
-    answer: "Absolutely. Sagent lets you create custom folders to group your messages by client, campaign, category, or anything else. Pin your most-used messages as favourites for one-tap access.",
-  },
-  {
-    question: "Does Sagent read or store my conversations?",
-    answer: "No. Sagent only stores message templates that you create. It never reads, accesses, or transmits your actual conversations on any messaging platform.",
-  },
-  {
     question: "How do I cancel my Pro subscription?",
-    answer: "You can cancel anytime through your Google Play or App Store subscription settings. You will keep Pro benefits until the end of your current billing period.",
+    answer: "Cancel anytime through your Google Play or App Store subscription settings. You keep Pro benefits until the end of your current billing period.",
   },
 ]
 

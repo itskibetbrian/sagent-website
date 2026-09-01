@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Instrument_Serif, Onest } from "next/font/google"
-import { defaultDescription, iconPath, ogImage, ogImagePath, siteName, siteUrl, themeColor, absoluteUrl } from "@/lib/seo"
+import { defaultDescription, iconPath, ogImage, ogImagePath, siteName, siteUrl, themeColor, absoluteUrl, siteKeywords } from "@/lib/seo"
 import "./globals.css"
 
 const onest = Onest({
@@ -24,29 +24,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
   title: {
-    default: "Sagent — Send faster. Close more.",
+    default: "Sagent — Quick Reply Templates. One-Tap Send.",
     template: "%s | Sagent",
   },
   description: defaultDescription,
-  keywords: [
-    "message sharing app",
-    "sales messaging tool",
-    "WhatsApp sales tool",
-    "send messages faster",
-    "sales templates",
-    "message templates",
-    "mobile sales app",
-    "recruiter tool",
-    "support agent tool",
-    "fast messaging",
-    "message organizer",
-    "Sagent",
-  ],
+  keywords: siteKeywords,
   authors: [{ name: "Sagent Inc" }],
   creator: "Sagent Inc",
   publisher: "Sagent Inc",
   category: "productivity",
   referrer: "origin-when-cross-origin",
+  alternates: {
+    canonical: siteUrl,
+  },
   icons: {
     icon: [{ url: iconPath, type: "image/png" }],
     shortcut: [iconPath],
@@ -57,20 +47,22 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName,
-    title: "Sagent — Send faster. Close more.",
+    title: "Sagent — Quick Reply Templates. One-Tap Send.",
     description: defaultDescription,
     images: [
       {
         ...ogImage,
-        alt: "Sagent — Send faster. Close more.",
+        alt: "Sagent — Quick Reply Templates App",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sagent — Send faster. Close more.",
+    title: "Sagent — Quick Reply Templates. One-Tap Send.",
     description: defaultDescription,
     images: [ogImagePath],
+    site: "@sagentsales",
+    creator: "@sagentsales",
   },
   robots: {
     index: true,
@@ -104,18 +96,53 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
               name: "Sagent",
+              alternateName: ["Sagent App", "Sagent Quick Reply"],
               operatingSystem: "iOS, Android",
               applicationCategory: "BusinessApplication, ProductivityApplication",
               description: defaultDescription,
-              offers: {
-                "@type": "Offer",
-                price: "0.00",
-                priceCurrency: "USD",
-              },
+              url: siteUrl,
+              downloadUrl: "https://play.google.com/store/apps/details?id=com.sagent.app",
+              screenshot: absoluteUrl("/analytics-dashboard.png"),
+              featureList: [
+                "Save unlimited message templates",
+                "One-tap send to WhatsApp, Email, Telegram, SMS",
+                "Organize templates into folders by category",
+                "Works via native share sheet — no new accounts needed",
+                "Appointment reminder templates",
+                "Follow-up message templates",
+                "Booking confirmation messages",
+              ],
+              offers: [
+                {
+                  "@type": "Offer",
+                  name: "Free",
+                  price: "0.00",
+                  priceCurrency: "USD",
+                  description: "50 sends per month, all message categories, share sheet access",
+                },
+                {
+                  "@type": "Offer",
+                  name: "Pro Monthly",
+                  price: "8.99",
+                  priceCurrency: "USD",
+                  billingIncrement: "P1M",
+                  description: "Unlimited sends, no watermark, priority support",
+                },
+                {
+                  "@type": "Offer",
+                  name: "Pro Yearly",
+                  price: "80.99",
+                  priceCurrency: "USD",
+                  billingIncrement: "P1Y",
+                  description: "Unlimited sends, no watermark, priority support — save 25% vs monthly",
+                },
+              ],
               aggregateRating: {
                 "@type": "AggregateRating",
                 ratingValue: "4.8",
                 ratingCount: "1050",
+                bestRating: "5",
+                worstRating: "1",
               },
             }),
           }}
@@ -160,6 +187,65 @@ export default function RootLayout({
                 },
                 "query-input": "required name=search_term_string",
               },
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "What is Sagent?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Sagent is a mobile app that lets you save, organize, and instantly send your most-used messages across any messaging platform — WhatsApp, Gmail, LinkedIn, SMS, and more — in under 10 seconds.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How does Sagent work?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Save your messages once in Sagent, organize them into folders, then share them to any app using your phone's native share sheet. Tap a message, pick a platform, and send. No copy-pasting, no switching between apps.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Who is Sagent built for?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Anyone who sends the same messages repeatedly — sales reps, recruiters, gym owners, hair salons, freelancers, and small business owners. If you type the same thing more than once, Sagent saves you time.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Does Sagent work with WhatsApp?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. Sagent works via your phone's native share sheet and sends to WhatsApp, Email, Telegram, SMS, LinkedIn, and any app that supports sharing.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "What is the difference between Free and Pro?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Free gives you 50 sends per month, smart folders, and share sheet access. Pro unlocks unlimited sends, removes the Sent via Sagent watermark, and adds priority support — $8.99/month or $80.99/year.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Is my data safe?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. Your message templates are stored locally on your device. Sagent never reads, accesses, or transmits your conversations. Pro subscribers sign in with Google solely to verify their subscription.",
+                  },
+                },
+              ],
             }),
           }}
         />
