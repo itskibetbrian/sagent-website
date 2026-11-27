@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useCallback } from "react"
+import { useRouter, usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 import {
   Sheet,
@@ -24,6 +25,35 @@ const mobileNavLinkClass =
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const router = useRouter()
+  const pathname = usePathname()
+
+  /**
+   * Close the drawer first, then scroll to the target section.
+   * If the user is not on the homepage we navigate there first and
+   * let the hash take effect once the page mounts.
+   */
+  const handleMobileNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      e.preventDefault()
+      setMenuOpen(false)
+
+      const id = href.replace("#", "")
+
+      if (pathname === "/") {
+        // Already on the home page — wait for the drawer close animation
+        // (~300 ms) then scroll to the section.
+        setTimeout(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+        }, 320)
+      } else {
+        // Different page — navigate to home with the hash so the browser
+        // scrolls once the page has loaded.
+        router.push(`/${href}`)
+      }
+    },
+    [pathname],
+  )
 
   return (
     <>
@@ -80,12 +110,11 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={mobileNavLinkClass}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={(e) => handleMobileNavClick(e, item.href)}
                   >
                     {item.label}
                   </a>
                 ))}
-                {/* Mobile login removed */}
               </nav>
             </SheetContent>
           </Sheet>

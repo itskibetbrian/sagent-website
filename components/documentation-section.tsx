@@ -23,27 +23,27 @@ export default function DocumentationSection() {
     {
       title: "Save your messages in one place",
       description: "Your small business. Or sales, customer support or real estate realtors. Every message in its place. Find anything in one place, not needing to scroll 200 notes.",
-      image: "/modern-dashboard-interface-with-data-visualization.jpg",
+      image: "/save-messages.jpg",
     },
     {
       title: "Send to any app",
       description: "Open WhatsApp. Open Gmail. Open LinkedIn. Tap share. Sagent is already there. Works in every app without switching.",
-      image: "/team-collaboration-interface-with-shared-workspace.jpg",
+      image: "/send-anywhere.jpg",
     },
     {
       title: "Favourites for your most-sent messages",
       description: "Pin your top messages. Price list. Intro. Follow-up. One tap from any conversation, every time.",
-      image: "/analytics-dashboard.png",
+      image: "/favorites.jpg",
     },
     {
       title: "Copy when you need to",
       description: "Tap the clipboard icon to copy any message without opening the share sheet. No interruption to your flow.",
-      image: "/modern-dashboard-interface-with-data-visualization.jpg",
+      image: "/copy.jpg",
     },
     {
       title: "No watermark on Pro",
       description: "Free plan adds a small Sent via Sagent line. Pro removes it. Your messages look entirely yours.",
-      image: "/analytics-dashboard.png",
+      image: "/sagent-pro.jpg",
     },
   ]
 
@@ -121,21 +121,22 @@ export default function DocumentationSection() {
           <div className="w-full lg:flex-1 flex flex-col justify-center items-center order-1 lg:order-2 py-4">
             <div className="relative flex justify-center items-center w-full max-w-[400px]">
               {/* Phone Frame */}
-              <div className="relative w-[280px] h-[560px] sm:w-[320px] sm:h-[640px] md:w-[360px] md:h-[720px] rounded-[48px] bg-[#1a1a1a] p-3 shadow-[0_25px_60px_rgba(0,0,0,0.25),0_0_0_1px_rgba(255,255,255,0.15)_inset] transition-all duration-300">
-                {/* Dynamic Screen Bezel */}
-                <div className="w-full h-full rounded-[38px] overflow-hidden bg-white relative border-[3px] border-[#262626]">
-                  {/* Status bar / notch */}
-                  <div className="absolute top-0 left-0 right-0 z-20 flex justify-center pt-2.5">
-                    <div className="w-[100px] h-[22px] bg-[#1a1a1a] rounded-full" />
+              <div className="relative w-[260px] sm:w-[300px] md:w-[340px] rounded-[48px] bg-[#1a1a1a] p-[10px] shadow-[0_25px_60px_rgba(0,0,0,0.25),0_0_0_1px_rgba(255,255,255,0.15)_inset]">
+                {/* Screen bezel — height driven by the image's natural dimensions */}
+                <div className="w-full rounded-[38px] overflow-hidden border-[3px] border-[#262626] relative">
+                  {/* Dynamic Island notch — sits over the screenshot */}
+                  <div className="absolute top-0 left-0 right-0 z-20 flex justify-center pt-2.5 pointer-events-none">
+                    <div className="w-[90px] h-[26px] bg-[#1a1a1a] rounded-full" />
                   </div>
-                  {/* Screenshot */}
+                  {/* Screenshot — full natural width, no height constraint, no cropping */}
                   <img
+                    key={cards[activeCard].image}
                     src={cards[activeCard].image}
                     alt={cards[activeCard].title}
-                    className="w-full h-full object-cover transition-opacity duration-500"
+                    className="block w-full h-auto animate-[fadeIn_0.4s_ease-in-out]"
                   />
-                  {/* Bottom indicator bar */}
-                  <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-[110px] h-[4px] bg-black/20 rounded-full" />
+                  {/* Home indicator bar */}
+                  <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[100px] h-[4px] bg-black/20 rounded-full z-20 pointer-events-none" />
                 </div>
               </div>
               {/* Decorative glow behind phone */}
@@ -153,6 +154,10 @@ export default function DocumentationSection() {
           100% {
             transform: translateX(0%);
           }
+        }
+        @keyframes fadeIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
         }
       `}</style>
     </div>
