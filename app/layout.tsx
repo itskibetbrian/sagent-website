@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Instrument_Serif, Onest } from "next/font/google"
 import { defaultDescription, iconPath, ogImage, ogImagePath, siteName, siteUrl, themeColor, absoluteUrl, siteKeywords } from "@/lib/seo"
+import { TurnstileSiteEntry } from "@/components/turnstile-site-entry"
 import "./globals.css"
 
 const onest = Onest({
@@ -251,6 +252,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-white text-[#37322F] relative min-h-screen">
+        <TurnstileSiteEntry />
         {/* Subtle Gradient Blobs for Glassmorphism Context */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#7C3AED]/5 blur-[120px]" />

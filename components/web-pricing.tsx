@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import Link from "next/link"
-import { useRecaptcha } from "@/hooks/use-recaptcha"
+import { TurnstileWidget } from "@/components/turnstile-widget"
 import { SpotlightCard } from "@/components/ui/spotlight-card"
 
 function CheckIcon({ light = false }: { light?: boolean }) {
@@ -69,7 +69,13 @@ export default function WebPricing() {
   const [checkoutEmail, setCheckoutEmail] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
-  const executeRecaptcha = useRecaptcha()
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const handleTurnstileToken = useCallback((token: string) => {
+    setTurnstileToken(token)
+  }, [])
+  const turnstileEnabled = Boolean(
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  )
 
   const handleSubscribe = () => {
     setError("")
@@ -88,19 +94,22 @@ export default function WebPricing() {
       return
     }
 
+    if (turnstileEnabled && !turnstileToken) {
+      setError("Please complete the security check")
+      return
+    }
+
     setIsLoading(true)
     setError("")
 
     try {
-      const recaptchaToken = await executeRecaptcha("checkout")
-
       const res = await fetch("/api/stripe/create-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: checkoutEmail,
           plan: billingInterval,
-          recaptchaToken,
+          turnstileToken,
         }),
       })
 
@@ -385,6 +394,12 @@ export default function WebPricing() {
                 </div>
               )}
 
+              <TurnstileWidget
+                action="checkout"
+                onToken={handleTurnstileToken}
+                className="overflow-hidden rounded-lg"
+              />
+
               {/* Plan summary */}
               <div className="bg-[#F5F2F9] border border-[rgba(161,117,251,0.15)] rounded-xl p-4 flex flex-col gap-2">
                 <div className="flex justify-between text-sm font-sans">
@@ -413,7 +428,9 @@ export default function WebPricing() {
 
               <button
                 onClick={handleCheckout}
-                disabled={isLoading}
+                disabled={
+                  isLoading || (turnstileEnabled && !turnstileToken)
+                }
                 className="w-full h-11 relative text-white bg-[length:200%_100%] animate-shimmer bg-gradient-to-r from-brand via-white/30 to-brand border border-brand/50 shadow-[0_0_20px_rgba(124,58,237,0.4)] overflow-hidden rounded-full flex justify-center items-center hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(124,58,237,0.6)] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-sans font-bold gap-2"
               >
                 {isLoading ? (

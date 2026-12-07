@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { TurnstileWidget } from "@/components/turnstile-widget"
 
 interface ContactModalProps {
   children: React.ReactNode
@@ -21,6 +22,13 @@ export function ContactModal({ children }: ContactModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [category, setCategory] = useState("General Inquiry")
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const handleTurnstileToken = useCallback((token: string) => {
+    setTurnstileToken(token)
+  }, [])
+  const turnstileEnabled = Boolean(
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  )
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -36,6 +44,7 @@ export function ContactModal({ children }: ContactModalProps) {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (turnstileEnabled && !turnstileToken) return
     setIsSubmitting(true)
     const formData = new FormData(e.currentTarget)
     
@@ -48,7 +57,7 @@ export function ContactModal({ children }: ContactModalProps) {
           email: formData.get("email"),
           subject: category,
           message: formData.get("message"),
-          recaptchaToken: "mock-token", // Assuming recaptcha is wired differently or handled if needed. For now just passing a placeholder if we bypass it.
+          turnstileToken,
         }),
       })
       
@@ -145,9 +154,16 @@ export function ContactModal({ children }: ContactModalProps) {
                 className="min-h-[100px] bg-white border-[rgba(55,50,47,0.12)] focus-visible:ring-brand"
               />
             </div>
+            <TurnstileWidget
+              action="contact"
+              onToken={handleTurnstileToken}
+              className="overflow-hidden rounded-lg"
+            />
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={
+                isSubmitting || (turnstileEnabled && !turnstileToken)
+              }
               className="mt-2 h-10 w-full rounded-full bg-[#37322F] text-white font-medium hover:bg-brand transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isSubmitting ? (

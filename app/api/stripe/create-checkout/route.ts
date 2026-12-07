@@ -1,23 +1,26 @@
 import { NextRequest, NextResponse } from "next/server"
 import { stripe, PLANS, type PlanKey } from "@/lib/stripe"
-import { verifyRecaptcha } from "@/lib/recaptcha"
+import { verifyTurnstile } from "@/lib/turnstile"
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, plan, recaptchaToken } = (await request.json()) as {
+    const { email, plan, turnstileToken } =
+      (await request.json()) as {
       email?: string
       plan?: string
-      recaptchaToken?: string
+      turnstileToken?: string
     }
+    const forwardedFor = request.headers.get("x-forwarded-for")
+    const remoteip = forwardedFor?.split(",")[0]?.trim()
 
-    // Verify reCAPTCHA
-    const recaptchaResult = await verifyRecaptcha(
-      recaptchaToken || "",
-      "checkout"
+    const turnstileResult = await verifyTurnstile(
+      turnstileToken || "",
+      "checkout",
+      remoteip
     )
-    if (!recaptchaResult.success) {
+    if (!turnstileResult.success) {
       return NextResponse.json(
-        { error: recaptchaResult.error || "Spam protection check failed" },
+        { error: turnstileResult.error || "Security verification failed" },
         { status: 403 }
       )
     }

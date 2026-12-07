@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { verifyRecaptcha } from "@/lib/recaptcha"
+import { verifyTurnstile } from "@/lib/turnstile"
 import { Resend } from "resend"
 
 let _resend: Resend | null = null
@@ -14,16 +14,18 @@ const contactEmail = process.env.CONTACT_EMAIL || "hello@gosagent.com"
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.json()
-    const { name, email, subject, message, recaptchaToken } = formData
+    const { name, email, subject, message, turnstileToken } = formData
+    const forwardedFor = request.headers.get("x-forwarded-for")
+    const remoteip = forwardedFor?.split(",")[0]?.trim()
 
-    // Verify reCAPTCHA
-    const recaptchaResult = await verifyRecaptcha(
-      recaptchaToken || "",
-      "contact"
+    const turnstileResult = await verifyTurnstile(
+      turnstileToken || "",
+      "contact",
+      remoteip
     )
-    if (!recaptchaResult.success) {
+    if (!turnstileResult.success) {
       return NextResponse.json(
-        { error: recaptchaResult.error || "Spam protection check failed" },
+        { error: turnstileResult.error || "Security verification failed" },
         { status: 403 }
       )
     }

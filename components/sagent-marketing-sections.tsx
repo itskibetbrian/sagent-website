@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import type React from "react"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import { DownloadButtons } from "@/components/download-buttons"
 import { LinkifiedText } from "./linkified-text"
 import FooterSection from "./footer-section"
@@ -11,7 +11,7 @@ import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { Textarea } from "./ui/textarea"
 import FAQSection from "./faq-section"
-import { useRecaptcha } from "@/hooks/use-recaptcha"
+import { TurnstileWidget } from "@/components/turnstile-widget"
 
 const featureCards = [
   {
@@ -425,7 +425,13 @@ export function ContactPageContent() {
   const [message, setMessage] = useState("")
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMessage, setErrorMessage] = useState("")
-  const executeRecaptcha = useRecaptcha()
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const handleTurnstileToken = useCallback((token: string) => {
+    setTurnstileToken(token)
+  }, [])
+  const turnstileEnabled = Boolean(
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  )
 
   const cards = [
     { title: "General enquiries", email: "hello@gosagent.com" },
@@ -435,12 +441,15 @@ export function ContactPageContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (turnstileEnabled && !turnstileToken) {
+      setStatus("error")
+      setErrorMessage("Please complete the security check.")
+      return
+    }
     setStatus("loading")
     setErrorMessage("")
 
     try {
-      const recaptchaToken = await executeRecaptcha("contact")
-
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -449,7 +458,7 @@ export function ContactPageContent() {
           email,
           subject: "Contact Form Submission",
           message,
-          recaptchaToken,
+          turnstileToken,
         }),
       })
 
@@ -533,12 +542,24 @@ export function ContactPageContent() {
               required
               disabled={status === "loading"}
             />
-            <Button type="submit" disabled={status === "loading"} className="self-start bg-[#37322F] hover:bg-[#2A2520] text-white rounded-full px-8 disabled:opacity-50">
+            <TurnstileWidget
+              action="contact"
+              onToken={handleTurnstileToken}
+              className="overflow-hidden rounded-lg"
+            />
+            <Button
+              type="submit"
+              disabled={
+                status === "loading" ||
+                (turnstileEnabled && !turnstileToken)
+              }
+              className="self-start bg-[#37322F] hover:bg-[#2A2520] text-white rounded-full px-8 disabled:opacity-50"
+            >
               {status === "loading" ? "Sending..." : "Send message"}
             </Button>
             <div className="text-[#605A57] text-sm font-normal leading-6 font-sans flex items-center gap-2">
               We aim to reply within 24 hours.
-              <span className="text-xs text-[#847971]">Protected by reCAPTCHA</span>
+              <span className="text-xs text-[#847971]">Protected by Cloudflare</span>
             </div>
           </form>
         </div>
