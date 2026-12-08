@@ -11,6 +11,16 @@ function getResend() {
 }
 const contactEmail = process.env.CONTACT_EMAIL || "hello@gosagent.com"
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
+  })[character] || character)
+}
+
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.json()
@@ -35,24 +45,45 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
     }
 
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof subject !== "string" ||
+      typeof message !== "string" ||
+      name.length > 100 ||
+      email.length > 254 ||
+      subject.length > 150 ||
+      message.length > 5000
+    ) {
+      return NextResponse.json(
+        { error: "One or more fields are invalid or too long" },
+        { status: 400 }
+      )
+    }
+
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
       return NextResponse.json({ error: "Invalid email address" }, { status: 400 })
     }
 
+    const safeName = escapeHtml(name.trim())
+    const safeEmail = escapeHtml(email.trim())
+    const safeSubject = escapeHtml(subject.trim())
+    const safeMessage = escapeHtml(message.trim()).replace(/\n/g, "<br/>")
+
     const { data, error } = await getResend().emails.send({
       from: "Sagent Contact Form <onboarding@resend.dev>",
       to: [contactEmail],
       replyTo: email,
-      subject: `[Sagent Contact] ${subject}`,
+      subject: `[Sagent Contact] ${subject.trim()}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Subject:</strong> ${safeSubject}</p>
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, "<br/>")}</p>
+        <p>${safeMessage}</p>
       `
     })
 

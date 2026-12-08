@@ -14,6 +14,12 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.json()
     const { email, turnstileToken } = formData
+    if (typeof email !== "string" || email.length > 254) {
+      return NextResponse.json(
+        { error: "Invalid email address" },
+        { status: 400 }
+      )
+    }
     const forwardedFor = request.headers.get("x-forwarded-for")
     const remoteip = forwardedFor?.split(",")[0]?.trim()
 

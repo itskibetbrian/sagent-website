@@ -35,6 +35,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (typeof email !== "string" || email.length > 254) {
+      return NextResponse.json(
+        { error: "Invalid email address" },
+        { status: 400 }
+      )
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
       return NextResponse.json(
