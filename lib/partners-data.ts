@@ -22,6 +22,9 @@ export interface MarketingAsset {
   /** Preview background colour / gradient used instead of an image */
   previewGradient: string
   previewEmoji: string
+  /** Optional real image shown in the asset preview */
+  previewImage?: string
+  previewImageClassName?: string
   tags: string[]
 }
 
@@ -64,12 +67,12 @@ export const marketingAssets: MarketingAsset[] = [
       "Standalone Sagent icon mark for favicons, profile pictures, and compact placements where the full wordmark doesn't fit.",
     category: "Logos & Brand",
     format: "PNG",
-    altFormat: "SVG",
     fileSize: "64 KB",
-    downloadHref: "/downloads/sagent-icon-mark.png",
-    altDownloadHref: "/downloads/sagent-icon-mark.svg",
+    downloadHref: "/icon.png",
     previewGradient: "from-[#EDE9F6] to-[#D8CEFF]",
     previewEmoji: "✳️",
+    previewImage: "/icon.png",
+    previewImageClassName: "h-20 w-20 rounded-2xl object-cover shadow-md",
     tags: ["icon", "mark", "compact"],
   },
   {
@@ -89,28 +92,32 @@ export const marketingAssets: MarketingAsset[] = [
   // ── App Screenshots ────────────────────────────────────────────────────────
   {
     id: "screenshots-android",
-    title: "Android Screenshots Pack",
+    title: "Sagent App Screenshots",
     description:
-      "High-resolution Google Play–ready screenshots showing the template library, quick-send flow, and folder organisation. Provided at 1080 × 1920 px.",
+      "High-resolution Sagent app screenshot showing the Pro subscription experience. Provided at 1080 × 2124 px.",
     category: "App Screenshots",
-    format: "ZIP",
-    fileSize: "8.4 MB",
-    downloadHref: "/downloads/sagent-android-screenshots.zip",
+    format: "JPG",
+    fileSize: "1.5 MB",
+    downloadHref: "/sagent-pro.jpg",
     previewGradient: "from-[#E8F5E9] to-[#C8E6C9]",
     previewEmoji: "📱",
+    previewImage: "/sagent-pro.jpg",
+    previewImageClassName: "h-full w-auto object-cover",
     tags: ["android", "google play", "screenshots"],
   },
   {
     id: "screenshots-mockups",
-    title: "Device Mockup Renders",
+    title: "Send Anywhere Screenshot",
     description:
-      "Sagent UI placed inside clean device mockups — ideal for blog posts, partner landing pages, and social media posts.",
+      "High-resolution Sagent send flow screenshot showing message sharing across supported apps.",
     category: "App Screenshots",
-    format: "ZIP",
-    fileSize: "12.1 MB",
-    downloadHref: "/downloads/sagent-device-mockups.zip",
+    format: "JPG",
+    fileSize: "1.2 MB",
+    downloadHref: "/send-anywhere.jpg",
     previewGradient: "from-[#EDE9F6] to-[#C5B5F5]",
     previewEmoji: "🖼️",
+    previewImage: "/send-anywhere.jpg",
+    previewImageClassName: "h-full w-auto object-cover",
     tags: ["mockup", "device", "marketing render"],
   },
 

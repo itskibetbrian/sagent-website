@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { stripe, PLANS, type PlanKey } from "@/lib/stripe"
 import { verifyTurnstile } from "@/lib/turnstile"
 
+export const runtime = "nodejs"
+
 export async function POST(request: NextRequest) {
   try {
     const { email, plan, turnstileToken } =
@@ -74,6 +76,7 @@ export async function POST(request: NextRequest) {
     const sessionParams: Record<string, unknown> = {
       mode: "subscription" as const,
       payment_method_types: ["card"],
+      client_reference_id: email.toLowerCase(),
       line_items: [
         {
           price: selectedPlan.priceId,

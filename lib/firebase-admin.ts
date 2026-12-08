@@ -1,13 +1,16 @@
 import { initializeApp, getApps, cert, type App } from "firebase-admin/app"
 import { getFirestore, type Firestore } from "firebase-admin/firestore"
+import { getAuth, type Auth } from "firebase-admin/auth"
 
 let app: App
 let db: Firestore
+let auth: Auth
 
 function getFirebaseAdmin() {
   if (getApps().length > 0) {
     app = getApps()[0]
     db = getFirestore(app)
+    auth = getAuth(app)
     return { app, db }
   }
 
@@ -21,6 +24,7 @@ function getFirebaseAdmin() {
     // Initialize without credentials for build-time — will fail at runtime
     app = initializeApp({ projectId: "sagent-placeholder" })
     db = getFirestore(app)
+    auth = getAuth(app)
     return { app, db }
   }
 
@@ -35,6 +39,7 @@ function getFirebaseAdmin() {
       credential: cert(serviceAccount),
     })
     db = getFirestore(app)
+    auth = getAuth(app)
     return { app, db }
   } catch (error) {
     console.error("[Firebase Admin] Failed to parse service account JSON:", error)
@@ -45,3 +50,4 @@ function getFirebaseAdmin() {
 const firebaseAdmin = getFirebaseAdmin()
 export { firebaseAdmin }
 export { db }
+export { auth }

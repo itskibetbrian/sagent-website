@@ -4,6 +4,8 @@ import Link from "next/link"
 import { useState } from "react"
 import { blogPosts, type BlogPost } from "@/lib/blog-data"
 
+export { blogPosts }
+
 export function BlogIndex() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 

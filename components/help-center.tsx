@@ -5,6 +5,8 @@ import { useState } from "react"
 import { LinkifiedText } from "@/components/linkified-text"
 import { helpArticles, type HelpArticle } from "@/lib/help-data"
 
+export { helpArticles }
+
 export function HelpCenter() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 

@@ -56,9 +56,17 @@ function AssetCard({ asset }: { asset: MarketingAsset }) {
       {/* Preview strip */}
       <div
         className={`w-full h-32 bg-gradient-to-br ${asset.previewGradient} flex items-center justify-center shrink-0`}
-        aria-hidden="true"
+        aria-hidden={asset.previewImage ? undefined : "true"}
       >
-        <span className="text-5xl">{asset.previewEmoji}</span>
+        {asset.previewImage ? (
+          <img
+            src={asset.previewImage}
+            alt={`${asset.title} preview`}
+            className={asset.previewImageClassName ?? "h-full w-full object-cover"}
+          />
+        ) : (
+          <span className="text-5xl">{asset.previewEmoji}</span>
+        )}
       </div>
 
       {/* Body */}
