@@ -48,6 +48,7 @@ export default function LandingPage() {
               <div className="absolute inset-0 w-full h-full z-0 bg-black">
                 <video
                   src="/video_2026-09-01_13-30-04.mp4"
+                  poster="/hero-video-fallback.png"
                   autoPlay
                   muted
                   loop
