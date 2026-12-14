@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { stripe, PLANS, type PlanKey } from "@/lib/stripe"
+import { stripe, resolvePriceId, type PlanKey } from "@/lib/stripe"
 import { verifyTurnstile } from "@/lib/turnstile"
 
 export const runtime = "nodejs"
@@ -57,10 +57,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const selectedPlan = PLANS[plan as PlanKey]
+    let priceId: string
 
-    if (!selectedPlan.priceId) {
-      console.error(`[Stripe] Configuration Error: Price ID missing for plan '${plan}'`)
+    try {
+      priceId = await resolvePriceId(plan as PlanKey)
+    } catch (error) {
+      console.error(`[Stripe] Price lookup failed for plan '${plan}':`, error)
       return NextResponse.json(
         { error: "We're unable to process subscriptions right now. Please try again shortly." },
         { status: 500 }
@@ -86,7 +88,7 @@ export async function POST(request: NextRequest) {
       client_reference_id: email.toLowerCase(),
       line_items: [
         {
-          price: selectedPlan.priceId,
+          price: priceId,
           quantity: 1,
         },
       ],

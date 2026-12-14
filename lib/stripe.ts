@@ -36,13 +36,13 @@ export const stripe: Stripe = new Proxy({} as any, handler)
 
 export const PLANS = {
   monthly: {
-    priceId: process.env.STRIPE_MONTHLY_PRICE_ID || "",
+    lookupKey: "pro_monthly",
     name: "Pro Monthly",
     price: 2.49,
     interval: "month" as const,
   },
   yearly: {
-    priceId: process.env.STRIPE_YEARLY_PRICE_ID || "",
+    lookupKey: "pro_yearly",
     name: "Pro Yearly",
     price: 24.99,
     interval: "year" as const,
@@ -50,3 +50,37 @@ export const PLANS = {
 } as const
 
 export type PlanKey = keyof typeof PLANS
+
+// Prices are resolved by lookup key so a price change in the Stripe dashboard
+// does not require an env update or a deploy. The cache keeps Checkout from
+// calling Stripe on every request; 5 minutes is short enough that a new price
+// goes live quickly.
+const PRICE_CACHE_TTL_MS = 5 * 60 * 1000
+const priceIdCache = new Map<PlanKey, { id: string; expiresAt: number }>()
+
+export async function resolvePriceId(plan: PlanKey): Promise<string> {
+  const cached = priceIdCache.get(plan)
+  if (cached && cached.expiresAt > Date.now()) return cached.id
+
+  const lookupKey = PLANS[plan].lookupKey
+  const prices = await stripe.prices.list({
+    lookup_keys: [lookupKey],
+    active: true,
+    limit: 1,
+  })
+
+  const price = prices.data[0]
+  if (!price) {
+    throw new Error(
+      `[Stripe] No active price found for lookup key "${lookupKey}". ` +
+      `Create the price in the Stripe dashboard and set its lookup key.`
+    )
+  }
+
+  priceIdCache.set(plan, {
+    id: price.id,
+    expiresAt: Date.now() + PRICE_CACHE_TTL_MS,
+  })
+
+  return price.id
+}
