@@ -30,7 +30,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: "What is the difference between Free and Pro?",
-    answer: "Free gives you 50 sends per month, smart folders, and share sheet access. Pro unlocks unlimited sends, removes the 'Sent via Sagent' watermark, and adds priority support — $8.99/month or $80.99/year.",
+    answer: "Free gives you 50 sends per month, smart folders, and share sheet access. Pro unlocks unlimited sends, removes the 'Sent via Sagent' watermark, and adds priority support — $2.49/month or $24.99/year on the web, or $3.00/month or $32.99/year in the app.",
   },
   {
     question: "What happens when I hit 50 free sends?",

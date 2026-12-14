@@ -73,8 +73,8 @@ const pricingCards = [
   {
     label: "PRO",
     badge: "Most Popular",
-    price: "$9.99",
-    subline: "per month or $89.99 per year",
+    price: "$2.49",
+    subline: "per month or $24.99 per year",
     note: "Cancel anytime. No contracts. No hidden fees.",
     features: [
       "Unlimited sends",

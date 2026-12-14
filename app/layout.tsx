@@ -124,7 +124,7 @@ export default function RootLayout({
                 {
                   "@type": "Offer",
                   name: "Pro Monthly",
-                  price: "8.99",
+                  price: "2.49",
                   priceCurrency: "USD",
                   billingIncrement: "P1M",
                   description: "Unlimited sends, no watermark, priority support",
@@ -132,10 +132,10 @@ export default function RootLayout({
                 {
                   "@type": "Offer",
                   name: "Pro Yearly",
-                  price: "80.99",
+                  price: "24.99",
                   priceCurrency: "USD",
                   billingIncrement: "P1Y",
-                  description: "Unlimited sends, no watermark, priority support — save 25% vs monthly",
+                  description: "Unlimited sends, no watermark, priority support — save 16% vs monthly",
                 },
               ],
               aggregateRating: {
@@ -235,7 +235,7 @@ export default function RootLayout({
                   name: "What is the difference between Free and Pro?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Free gives you 50 sends per month, smart folders, and share sheet access. Pro unlocks unlimited sends, removes the Sent via Sagent watermark, and adds priority support — $8.99/month or $80.99/year.",
+                    text: "Free gives you 50 sends per month, smart folders, and share sheet access. Pro unlocks unlimited sends, removes the Sent via Sagent watermark, and adds priority support — $2.49/month or $24.99/year on the web, or $3.00/month or $32.99/year in the app.",
                   },
                 },
                 {

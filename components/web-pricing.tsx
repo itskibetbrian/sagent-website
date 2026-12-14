@@ -44,12 +44,12 @@ const plans = [
     key: "pro" as const,
     label: "PRO",
     badge: "Save vs App Store",
-    monthlyPrice: "$8.99",
-    yearlyPrice: "$80.99",
+    monthlyPrice: "$2.49",
+    yearlyPrice: "$24.99",
     monthlySubline: "",
-    yearlySubline: "Save $26.89",
-    appMonthlyPrice: "$9.99/mo on app",
-    appYearlyPrice: "$89.99/yr on app",
+    yearlySubline: "Save $4.89",
+    appMonthlyPrice: "$3.00/mo on app",
+    appYearlyPrice: "$32.99/yr on app",
     features: [
       "Unlimited sends",
       "All message categories",
@@ -136,7 +136,7 @@ export default function WebPricing() {
       <section className="w-full flex flex-col border-b border-[rgba(55,50,47,0.12)]">
         {/* Billing toggle */}
         <div className="self-stretch px-6 md:px-12 pt-8 flex flex-col items-center gap-3">
-          {/* "Save 25%" badge — floats above the toggle, fades in when yearly is active */}
+          {/* "Save 16%" badge — floats above the toggle, fades in when yearly is active */}
           <div
             className={`transition-all duration-300 ${
               billingInterval === "yearly"
@@ -148,7 +148,7 @@ export default function WebPricing() {
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                 <path d="M2 5.5L4 7.5L8 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              Save 25% with yearly
+              Save 16% with yearly
             </span>
           </div>
 
@@ -245,8 +245,8 @@ export default function WebPricing() {
                       </span>
                       <span className="text-green-500 font-medium no-underline">
                         {billingInterval === "monthly"
-                          ? "Save $1/mo"
-                          : "Save $9/yr"}
+                          ? "Save $0.51/mo"
+                          : "Save $8/yr"}
                       </span>
                     </div>
                   )}
@@ -330,8 +330,8 @@ export default function WebPricing() {
                   </h3>
                   <p className="text-sm text-[#3F3A36] font-medium font-sans mt-1">
                     {billingInterval === "monthly"
-                      ? "$8.99/month"
-                      : "$80.99/year"}{" "}
+                      ? "$2.49/month"
+                      : "$24.99/year"}{" "}
                     · Cancel anytime
                   </p>
                 </div>
@@ -412,16 +412,16 @@ export default function WebPricing() {
                   <span className="text-[#3F3A36] font-medium">Price</span>
                   <span className="text-[#181512] font-bold">
                     {billingInterval === "monthly"
-                      ? "$8.99/mo"
-                      : "$80.99/yr"}
+                      ? "$2.49/mo"
+                      : "$24.99/yr"}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm font-sans">
                   <span className="text-[#3F3A36] font-medium">vs App Store</span>
                   <span className="text-green-700 font-bold">
                     {billingInterval === "monthly"
-                      ? "Save $1.00/mo"
-                      : "Save $9.00/yr"}
+                      ? "Save $0.51/mo"
+                      : "Save $8.00/yr"}
                   </span>
                 </div>
               </div>

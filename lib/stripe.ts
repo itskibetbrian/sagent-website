@@ -38,13 +38,13 @@ export const PLANS = {
   monthly: {
     priceId: process.env.STRIPE_MONTHLY_PRICE_ID || "",
     name: "Pro Monthly",
-    price: 8.99,
+    price: 2.49,
     interval: "month" as const,
   },
   yearly: {
     priceId: process.env.STRIPE_YEARLY_PRICE_ID || "",
     name: "Pro Yearly",
-    price: 80.99,
+    price: 24.99,
     interval: "year" as const,
   },
 } as const
