@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { MarketingPageShell } from "@/components/sagent-marketing-sections"
-import { HelpArticleDetail, helpArticles } from "@/components/help-center"
+import { HelpArticleDetail } from "@/components/help-center"
+import { helpArticles } from "@/lib/help-data"
 
 type Props = {
   params: Promise<{ slug: string }>

@@ -13,7 +13,7 @@ const sections = [
   },
   {
     title: "2. Information We Collect",
-    body: "Sagent is designed to collect minimal information. The app operates primarily offline, storing all message templates and content locally on your device. We do not collect personal data unless you voluntarily provide it through: (a) Contact forms or support requests, (b) Email communications with our support team, (c) Account registration (if applicable), (d) Anonymized app usage analytics to improve features and performance. We do not collect, access, or transmit your actual message content.",
+    body: "Sagent is designed to collect minimal information. The app operates primarily offline, storing all message templates and content locally on your device. We do not collect personal data unless you voluntarily provide it through: (a) Contact forms or support requests, (b) Email communications with our support team, (c) Account registration (if applicable), (d) Anonymized app usage analytics to improve features and performance, (e) Purchases on gosagent.com, where Stripe collects your email address and payment details to process the subscription. We do not collect, access, or transmit your actual message content.",
   },
   {
     title: "3. How We Use Your Information",
@@ -25,7 +25,7 @@ const sections = [
   },
   {
     title: "5. Third-Party Services & Integrations",
-    body: "Sagent integrates with messaging apps on your device (WhatsApp, Gmail, SMS, LinkedIn, etc.) through your device's native share sheet. When you share a message using these third-party apps, you are subject to those services' privacy policies and terms. Sagent Inc does not collect data about messages you send through third-party services. The App uses Google Analytics for anonymized usage analytics. Third-party service providers may have access to limited information for service delivery only.",
+    body: "Sagent integrates with messaging apps on your device (WhatsApp, Gmail, SMS, LinkedIn, etc.) through your device's native share sheet. When you share a message using these third-party apps, you are subject to those services' privacy policies and terms. Sagent Inc does not collect data about messages you send through third-party services. The App uses Google Analytics for anonymized usage analytics. Web payments on gosagent.com are processed by Stripe, which receives your email address and payment details to charge the subscription and manage renewals; we do not receive or store your card number. Third-party service providers may have access to limited information for service delivery only.",
   },
   {
     title: "6. Data Security",
@@ -60,7 +60,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <MarketingPageShell>
-      <LegalPage title="Privacy Policy" subtitle="Last updated: May 2026. Effective Date: May 1, 2026" sections={sections} />
+      <LegalPage title="Privacy Policy" subtitle="Last updated: December 2026. Effective Date: December 15, 2026" sections={sections} />
     </MarketingPageShell>
   )
 }

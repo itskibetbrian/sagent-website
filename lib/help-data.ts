@@ -101,21 +101,20 @@ Best Practices:
     category: "Billing",
     slug: "upgrading-to-pro",
     shortDescription: "Unlock unlimited sends and premium features",
-    content: `Sagent Pro gives you unlimited sends, custom branding, and priority support.
+    content: `Sagent Pro gives you unlimited sends, every message category, no watermark, and priority support.
 
 Pro Features:
 - Unlimited message sends per month
-- Custom folder icons and branding
-- Advanced analytics and insights
+- All message categories
+- No "Sent via Sagent" watermark
 - Priority support
-- Early access to new features
 
 Upgrading:
-1. Go to Settings > Subscription
-2. Choose Monthly or Yearly plan
-3. Complete payment through Google Play or App Store
-4. Pro features unlock immediately
+1. Go to Settings > Subscription, or subscribe on gosagent.com
+2. Choose Monthly or Yearly
+3. Complete payment through Google Play, the App Store, or Stripe on the web
+4. Sign in with the same email you paid with and Pro unlocks immediately
 
-All subscriptions are managed through your app store account.`,
+Subscriptions bought in an app store are managed in that store. Subscriptions bought on gosagent.com are managed through the Stripe billing portal link in your receipt.`,
   },
 ]

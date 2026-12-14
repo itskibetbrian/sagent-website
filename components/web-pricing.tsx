@@ -369,7 +369,7 @@ export default function WebPricing() {
                   Email address
                 </label>
                 <p className="text-xs text-[#524B47] font-medium font-sans">
-                  Use the same email you signed up with in the Sagent app
+                  Use the same email you use to sign in to Sagent. Pro is attached to that email.
                 </p>
                 <input
                   id="checkout-email"

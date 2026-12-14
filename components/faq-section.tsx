@@ -38,7 +38,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: "How do I cancel my Pro subscription?",
-    answer: "Cancel anytime through your Google Play or App Store subscription settings. You keep Pro benefits until the end of your current billing period.",
+    answer: "Cancel anytime through your Google Play or App Store subscription settings, or through the Stripe billing portal link in your receipt if you subscribed on gosagent.com. You keep Pro benefits until the end of your current billing period.",
   },
 ]
 
