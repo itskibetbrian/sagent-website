@@ -18,6 +18,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # Firebase service account credentials
 /sagent-app-c350d-firebase-adminsdk-fbsvc-0fe40c615b.json

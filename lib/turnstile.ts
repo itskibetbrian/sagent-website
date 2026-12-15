@@ -25,10 +25,12 @@ export async function verifyTurnstile(
     process.env.TURNSTILE_SECRET || process.env.TURNSTILE_SECRET_KEY
 
   if (!secretKey) {
-    console.warn(
-      "[Turnstile] TURNSTILE_SECRET_KEY is not set. Skipping verification."
-    )
-    return { success: true }
+    if (process.env.NODE_ENV !== "production") {
+      console.warn("[Turnstile] Server secret is missing; bypass is allowed only outside production.")
+      return { success: true }
+    }
+    console.error("[Turnstile] Server secret is missing in production.")
+    return { success: false, error: "Security verification is not configured." }
   }
 
   if (!token) {

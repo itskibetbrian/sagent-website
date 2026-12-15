@@ -12,6 +12,7 @@ import { Input } from "./ui/input"
 import { Textarea } from "./ui/textarea"
 import FAQSection from "./faq-section"
 import { TurnstileWidget } from "@/components/turnstile-widget"
+import { trackFormSubmission } from "@/lib/analytics"
 
 const featureCards = [
   {
@@ -471,6 +472,7 @@ export function ContactPageContent() {
       }
 
       setStatus("success")
+      trackFormSubmission("contact")
       setName("")
       setEmail("")
       setMessage("")
@@ -520,6 +522,7 @@ export function ContactPageContent() {
               className="bg-white border-[#E0DEDB]" 
               value={name}
               onChange={(e) => setName(e.target.value)}
+              maxLength={100}
               required
               disabled={status === "loading"}
             />
@@ -530,6 +533,7 @@ export function ContactPageContent() {
               className="bg-white border-[#E0DEDB]" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              maxLength={254}
               required
               disabled={status === "loading"}
             />
@@ -539,6 +543,7 @@ export function ContactPageContent() {
               className="min-h-36 bg-white border-[#E0DEDB]" 
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              maxLength={5000}
               required
               disabled={status === "loading"}
             />

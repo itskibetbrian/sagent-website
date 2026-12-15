@@ -133,8 +133,8 @@ function AssetCard({ asset }: { asset: MarketingAsset }) {
 
 // ── Stats bar ────────────────────────────────────────────────────────────────
 const stats = [
-  { value: "13", label: "Assets available" },
-  { value: "5", label: "Asset categories" },
+  { value: String(marketingAssets.length), label: "Assets available" },
+  { value: String(new Set(marketingAssets.map((asset) => asset.category)).size), label: "Asset categories" },
   { value: "Free", label: "For all partners" },
 ]
 
@@ -186,9 +186,8 @@ export function PartnersHub() {
                 Partners Hub
               </h1>
               <p className="text-[rgba(55,50,47,0.75)] text-base sm:text-lg font-normal leading-7 font-sans max-w-xl">
-                Everything you need to promote Sagent — logos, screenshots, social graphics,
-                display banners, and pre-approved copy. Download what you need and start
-                driving installs today.
+                Download the Sagent app icon and available product screenshots for your
+                partner promotions. More resources will be added as they become available.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
@@ -197,14 +196,6 @@ export function PartnersHub() {
                 >
                   Become a partner
                 </Link>
-                <a
-                  href="/downloads/sagent-brand-guidelines.pdf"
-                  download
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#E0DEDB] text-[#49423D] text-sm font-medium rounded-full hover:border-[#37322F] transition-colors"
-                >
-                  <DownloadIcon />
-                  Brand guidelines PDF
-                </a>
               </div>
             </div>
 
@@ -262,7 +253,7 @@ export function PartnersHub() {
               All assets
               <span className="ml-1.5 text-xs opacity-60">({marketingAssets.length})</span>
             </button>
-            {assetCategories.map((cat) => {
+            {assetCategories.filter((cat) => marketingAssets.some((asset) => asset.category === cat)).map((cat) => {
               const count = marketingAssets.filter((a) => a.category === cat).length
               return (
                 <button

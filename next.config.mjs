@@ -1,10 +1,12 @@
 /** @type {import('next').NextConfig} */
+const devScriptEval = process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"
+
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
   async redirects() {
     return [
@@ -47,7 +49,7 @@ const nextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://vitals.vercel-insights.com; frame-src https://challenges.cloudflare.com",
+              `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'${devScriptEval} https://challenges.cloudflare.com https://www.google.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://vitals.vercel-insights.com; frame-src https://challenges.cloudflare.com`,
           },
         ],
       },

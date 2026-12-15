@@ -12,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { TurnstileWidget } from "@/components/turnstile-widget"
+import { trackFormSubmission } from "@/lib/analytics"
 
 interface ContactModalProps {
   children: React.ReactNode
@@ -21,6 +22,7 @@ export function ContactModal({ children }: ContactModalProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
   const [category, setCategory] = useState("General Inquiry")
   const [turnstileToken, setTurnstileToken] = useState("")
   const handleTurnstileToken = useCallback((token: string) => {
@@ -44,7 +46,11 @@ export function ContactModal({ children }: ContactModalProps) {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (turnstileEnabled && !turnstileToken) return
+    setErrorMessage("")
+    if (turnstileEnabled && !turnstileToken) {
+      setErrorMessage("Please complete the security check.")
+      return
+    }
     setIsSubmitting(true)
     const formData = new FormData(e.currentTarget)
     
@@ -61,11 +67,11 @@ export function ContactModal({ children }: ContactModalProps) {
         }),
       })
       
-      if (!res.ok) {
-        throw new Error("Failed to send")
-      }
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || "We couldn't send your message. Please try again.")
 
       setIsSuccess(true)
+      trackFormSubmission("contact")
       
       // Close modal after success
       setTimeout(() => {
@@ -73,8 +79,7 @@ export function ContactModal({ children }: ContactModalProps) {
         setIsSuccess(false)
       }, 3000)
     } catch (error) {
-      console.error(error)
-      // Ideally show an error state
+      setErrorMessage(error instanceof Error ? error.message : "Network error. Please try again.")
     } finally {
       setIsSubmitting(false)
     }
@@ -111,6 +116,7 @@ export function ContactModal({ children }: ContactModalProps) {
                 id="name" 
                 name="name" 
                 required 
+                maxLength={100}
                 placeholder="John Doe" 
                 className="bg-white border-[rgba(55,50,47,0.12)] focus-visible:ring-brand"
               />
@@ -122,6 +128,7 @@ export function ContactModal({ children }: ContactModalProps) {
                 name="email" 
                 type="email" 
                 required 
+                maxLength={254}
                 placeholder="john@company.com" 
                 className="bg-white border-[rgba(55,50,47,0.12)] focus-visible:ring-brand"
               />
@@ -150,6 +157,7 @@ export function ContactModal({ children }: ContactModalProps) {
                 id="message" 
                 name="message" 
                 required 
+                maxLength={5000}
                 placeholder="Tell us about your team and workflow..." 
                 className="min-h-[100px] bg-white border-[rgba(55,50,47,0.12)] focus-visible:ring-brand"
               />
@@ -159,6 +167,7 @@ export function ContactModal({ children }: ContactModalProps) {
               onToken={handleTurnstileToken}
               className="overflow-hidden rounded-lg"
             />
+            {errorMessage && <p role="alert" className="text-sm text-red-700">{errorMessage}</p>}
             <button
               type="submit"
               disabled={

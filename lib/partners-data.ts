@@ -28,7 +28,7 @@ export interface MarketingAsset {
   tags: string[]
 }
 
-export const marketingAssets: MarketingAsset[] = [
+export const marketingAssets: MarketingAsset[] = ([
   // ── Logos & Brand ──────────────────────────────────────────────────────────
   {
     id: "logo-primary-light",
@@ -217,7 +217,7 @@ export const marketingAssets: MarketingAsset[] = [
     previewEmoji: "🔗",
     tags: ["affiliate", "UTM", "tracking", "links"],
   },
-]
+] satisfies MarketingAsset[]).filter((asset) => !asset.downloadHref.startsWith("/downloads/"))
 
 export const assetCategories: AssetCategory[] = [
   "Logos & Brand",

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { verifyTurnstile } from "@/lib/turnstile"
 import { Resend } from "resend"
+import { enforceRateLimit, getRequestClientAddress, rateLimitResponse, readJsonBody, RequestInputError } from "@/lib/request-guards"
 
 let _resend: Resend | null = null
 function getResend() {
@@ -12,19 +13,23 @@ function getResend() {
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.json()
-    const { email, turnstileToken } = formData
+    const limit = await enforceRateLimit(request, "newsletter", 5, 60 * 60 * 1000)
+    if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds)
+    const formData = await readJsonBody(request)
+    if (!formData || typeof formData !== "object" || Array.isArray(formData)) {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 })
+    }
+    const { email, turnstileToken } = formData as Record<string, unknown>
     if (typeof email !== "string" || email.length > 254) {
       return NextResponse.json(
         { error: "Invalid email address" },
         { status: 400 }
       )
     }
-    const forwardedFor = request.headers.get("x-forwarded-for")
-    const remoteip = forwardedFor?.split(",")[0]?.trim()
+    const remoteip = getRequestClientAddress(request) || undefined
 
     const turnstileResult = await verifyTurnstile(
-      turnstileToken || "",
+      typeof turnstileToken === "string" ? turnstileToken : "",
       "newsletter",
       remoteip
     )
@@ -47,18 +52,14 @@ export async function POST(request: NextRequest) {
 
     const audienceId = process.env.RESEND_AUDIENCE_ID
     
-    if (audienceId) {
-      const { data, error } = await getResend().contacts.create({
-        email: email,
-        audienceId: audienceId,
-      })
-
-      if (error) {
-        console.error("[Resend] Newsletter subscription error:", error)
-        return NextResponse.json({ error: "We're unable to process your subscription right now. Please try again shortly." }, { status: 500 })
-      }
-    } else {
-      console.warn("[Resend] RESEND_AUDIENCE_ID is not set. Cannot add subscriber:", email)
+    if (!audienceId || !process.env.RESEND_API_KEY) {
+      console.error("[Resend] Newsletter configuration is missing.")
+      return NextResponse.json({ error: "Newsletter signup is temporarily unavailable." }, { status: 503 })
+    }
+    const { error } = await getResend().contacts.create({ email: email.trim().toLowerCase(), audienceId })
+    if (error) {
+      console.error("[Resend] Newsletter subscription error:", error)
+      return NextResponse.json({ error: "We're unable to process your subscription right now. Please try again shortly." }, { status: 500 })
     }
 
     return NextResponse.json(
@@ -66,6 +67,9 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     )
   } catch (error) {
+    if (error instanceof RequestInputError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
     console.error("[v0] Newsletter subscription error:", error)
     return NextResponse.json({ error: "We're unable to process your subscription right now. Please try again shortly." }, { status: 500 })
   }

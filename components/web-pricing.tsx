@@ -115,18 +115,14 @@ export default function WebPricing() {
 
       const data = await res.json()
 
-      if (!res.ok) {
-        setError(data.error || "Something went wrong")
-        setIsLoading(false)
-        return
+      if (!res.ok) throw new Error(data.error || "Something went wrong")
+      if (typeof data.url !== "string" || !data.url.startsWith("https://")) {
+        throw new Error("We couldn't open secure checkout. Please try again.")
       }
-
-      // Redirect to Stripe Checkout
-      if (data.url) {
-        window.location.href = data.url
-      }
-    } catch {
-      setError("Network error. Please try again.")
+      window.location.assign(data.url)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Network error. Please try again.")
+    } finally {
       setIsLoading(false)
     }
   }

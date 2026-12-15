@@ -5,12 +5,11 @@ import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Header } from "@/components/header"
 import FooterSection from "@/components/footer-section"
+import { trackConversion } from "@/lib/analytics"
 
 interface SessionData {
-  email: string | null
   plan: string
   status: string
-  customerName: string | null
 }
 
 function SuccessContent() {
@@ -27,13 +26,16 @@ function SuccessContent() {
       return
     }
 
-    fetch(`/api/stripe/verify-session?session_id=${sessionId}`)
+    fetch(`/api/stripe/verify-session?session_id=${encodeURIComponent(sessionId)}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data.error) {
           setError(data.error)
+        } else if (data.status !== "paid") {
+          setError("Your payment is still being confirmed. Please check your email or contact support if this continues.")
         } else {
           setSession(data)
+          trackConversion("web_subscription_purchase", { plan: data.plan })
         }
         setLoading(false)
       })
@@ -143,13 +145,6 @@ function SuccessContent() {
 
         <div className="w-full max-w-sm bg-white rounded-xl border border-[rgba(55,50,47,0.12)] p-5 flex flex-col gap-3 shadow-sm">
           <div className="flex justify-between items-center text-sm font-sans">
-            <span className="text-[#605A57]">Email</span>
-            <span className="text-[#37322F] font-medium">
-              {session?.email}
-            </span>
-          </div>
-          <div className="h-px bg-[rgba(55,50,47,0.08)]" />
-          <div className="flex justify-between items-center text-sm font-sans">
             <span className="text-[#605A57]">Plan</span>
             <span className="text-[#37322F] font-medium">
               Pro{" "}
@@ -182,7 +177,7 @@ function SuccessContent() {
                 2
               </span>
               Make sure you&apos;re signed in with{" "}
-              <strong className="text-[#37322F]">{session?.email}</strong>
+              <strong className="text-[#37322F]">the email used at checkout</strong>
             </li>
             <li className="flex gap-2.5">
               <span className="w-5 h-5 rounded-full bg-[#37322F] text-white text-xs flex items-center justify-center shrink-0 mt-0.5 font-medium">

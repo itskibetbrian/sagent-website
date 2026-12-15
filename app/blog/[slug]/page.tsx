@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { MarketingPageShell } from "@/components/sagent-marketing-sections"
 import { BlogPostDetail, blogPosts } from "@/components/blog-section"
+import { ogImage } from "@/lib/seo"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.excerpt,
       url: `https://gosagent.com/blog/${slug}`,
       type: "article",
+      images: [ogImage],
       publishedTime: post.date,
       authors: [post.author],
     },

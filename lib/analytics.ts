@@ -1,10 +1,10 @@
 'use client'
 
-// Google Analytics conversion tracking
+import { track } from "@vercel/analytics/react"
+
+// Vercel Web Analytics custom events.
 export function trackConversion(eventName: string, eventData?: Record<string, any>) {
-  if (typeof window !== 'undefined' && 'gtag' in window) {
-    ;(window as any).gtag('event', eventName, eventData)
-  }
+  track(eventName, eventData)
 }
 
 // Track app store clicks

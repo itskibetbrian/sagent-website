@@ -66,7 +66,7 @@ async function activateFirebaseEntitlement(
       "code" in error &&
       error.code === "auth/user-not-found"
     ) {
-      console.warn(`[Stripe] No Firebase user found for ${email}`)
+      console.warn("[Stripe] No Firebase user found for paid customer.")
       return
     }
     throw error

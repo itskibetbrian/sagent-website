@@ -13,6 +13,9 @@ function getStripe(): Stripe {
       "Add it to your environment variables."
     )
   }
+  if (process.env.NODE_ENV === "production" && /^(sk|rk)_test_/.test(stripeSecretKey)) {
+    throw new Error("[Stripe] Test-mode API keys cannot be used in production.")
+  }
 
   _stripe = new Stripe(stripeSecretKey, {
     apiVersion: "2026-05-27.dahlia" as any,

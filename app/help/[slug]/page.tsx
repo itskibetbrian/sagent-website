@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { MarketingPageShell } from "@/components/sagent-marketing-sections"
 import { HelpArticleDetail } from "@/components/help-center"
 import { helpArticles } from "@/lib/help-data"
+import { ogImage } from "@/lib/seo"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.shortDescription,
       url: `https://gosagent.com/help/${slug}`,
       type: "article",
+      images: [ogImage],
     },
   }
 }

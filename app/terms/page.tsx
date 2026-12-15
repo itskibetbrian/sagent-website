@@ -21,7 +21,7 @@ const sections = [
   },
   {
     title: "4. Free and Premium Plans",
-    body: "Sagent offers a Free plan with 50 sends per month and a Pro plan with unlimited sends. Plan features, limits, and pricing may change with notice. Unused sends do not carry over to the next billing month. Premium plans are non-refundable after purchase except as required by law. Subscription renewals will occur automatically unless canceled before the renewal date. Subscriptions purchased on gosagent.com are billed by Stripe, our payment processor. You can cancel your subscription at any time through your Google Play or App Store subscription settings, or through the Stripe billing portal link in your receipt if you subscribed on gosagent.com.",
+    body: "Sagent offers a Free plan with 50 sends per month and a Pro plan with unlimited sends. Plan features, limits, and pricing may change with notice. Unused sends do not carry over to the next billing month. Premium plans are non-refundable after purchase except as required by law. Subscription renewals will occur automatically unless canceled before the renewal date. Subscriptions purchased on gosagent.com are billed by Stripe, our payment processor. Cancel mobile subscriptions through your Google Play or App Store subscription settings. To cancel a web subscription, contact support@gosagent.com from the email address used at checkout and request cancellation; we will verify ownership before taking action.",
   },
   {
     title: "5. User Content & Responsibility",

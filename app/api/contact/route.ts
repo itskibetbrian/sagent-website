@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { verifyTurnstile } from "@/lib/turnstile"
 import { Resend } from "resend"
+import { enforceRateLimit, getRequestClientAddress, rateLimitResponse, readJsonBody, RequestInputError } from "@/lib/request-guards"
 
 let _resend: Resend | null = null
 function getResend() {
@@ -23,13 +24,17 @@ function escapeHtml(value: string) {
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.json()
-    const { name, email, subject, message, turnstileToken } = formData
-    const forwardedFor = request.headers.get("x-forwarded-for")
-    const remoteip = forwardedFor?.split(",")[0]?.trim()
+    const limit = await enforceRateLimit(request, "contact", 5, 60 * 60 * 1000)
+    if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds)
+    const formData = await readJsonBody(request)
+    if (!formData || typeof formData !== "object" || Array.isArray(formData)) {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 })
+    }
+    const { name, email, subject, message, turnstileToken } = formData as Record<string, unknown>
+    const remoteip = getRequestClientAddress(request) || undefined
 
     const turnstileResult = await verifyTurnstile(
-      turnstileToken || "",
+      typeof turnstileToken === "string" ? turnstileToken : "",
       "contact",
       remoteip
     )
@@ -69,14 +74,20 @@ export async function POST(request: NextRequest) {
 
     const safeName = escapeHtml(name.trim())
     const safeEmail = escapeHtml(email.trim())
-    const safeSubject = escapeHtml(subject.trim())
+    const cleanSubject = subject.trim().replace(/[\r\n]+/g, " ")
+    const safeSubject = escapeHtml(cleanSubject)
     const safeMessage = escapeHtml(message.trim()).replace(/\n/g, "<br/>")
+    const fromEmail = process.env.CONTACT_FROM_EMAIL
+    if (!fromEmail || !process.env.RESEND_API_KEY) {
+      console.error("[Resend] Contact sender configuration is missing.")
+      return NextResponse.json({ error: "Contact form is temporarily unavailable." }, { status: 503 })
+    }
 
     const { data, error } = await getResend().emails.send({
-      from: "Sagent Contact Form <onboarding@resend.dev>",
+      from: `Sagent Contact Form <${fromEmail}>`,
       to: [contactEmail],
       replyTo: email,
-      subject: `[Sagent Contact] ${subject.trim()}`,
+      subject: `[Sagent Contact] ${cleanSubject}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${safeName}</p>
@@ -97,6 +108,9 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     )
   } catch (error) {
+    if (error instanceof RequestInputError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
     console.error("[v0] Contact form error:", error)
     return NextResponse.json({ error: "We're unable to send your message right now. Please try again shortly." }, { status: 500 })
   }

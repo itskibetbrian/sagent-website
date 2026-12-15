@@ -8,11 +8,11 @@ export const defaultDescription =
   "Sagent is the quick reply template app for small businesses. Save message templates once and send instantly to WhatsApp, Email, Telegram or any app — in one tap. Built for gym owners, hair salons, freelancers and anyone who sends the same messages every day."
 
 export const iconPath = "/icon.png"
-export const ogImagePath = "/analytics-dashboard.png"
+export const ogImagePath = "/opengraph-image.jpg"
 export const ogImage = {
   url: ogImagePath,
-  width: 1024,
-  height: 569,
+  width: 1200,
+  height: 630,
   alt: "Sagent — Quick Reply Templates App",
 }
 

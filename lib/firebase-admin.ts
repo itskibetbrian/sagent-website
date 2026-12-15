@@ -17,6 +17,9 @@ function getFirebaseAdmin() {
   const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON
 
   if (!serviceAccountJson) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("[Firebase Admin] FIREBASE_SERVICE_ACCOUNT_JSON is required in production.")
+    }
     console.warn(
       "[Firebase Admin] FIREBASE_SERVICE_ACCOUNT_JSON is not set. " +
       "Firestore writes will fail. Add it to your .env.local file."

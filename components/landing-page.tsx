@@ -48,11 +48,13 @@ export default function LandingPage() {
               <div className="absolute inset-0 w-full h-full z-0 bg-black">
                 <video
                   src="/video_2026-09-01_13-30-04.mp4"
-                  poster="/hero-video-fallback.png"
+                  poster="/hero-video-fallback.webp"
                   autoPlay
                   muted
                   loop
                   playsInline
+                  preload="none"
+                  aria-hidden="true"
                   className="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
                   style={{ pointerEvents: "none" }}
                 />

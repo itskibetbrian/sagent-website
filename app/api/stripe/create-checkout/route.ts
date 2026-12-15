@@ -1,22 +1,27 @@
 import { NextRequest, NextResponse } from "next/server"
 import { stripe, resolvePriceId, type PlanKey } from "@/lib/stripe"
 import { verifyTurnstile } from "@/lib/turnstile"
+import { enforceRateLimit, getRequestClientAddress, rateLimitResponse, readJsonBody, RequestInputError } from "@/lib/request-guards"
 
 export const runtime = "nodejs"
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, plan, turnstileToken } =
-      (await request.json()) as {
-      email?: string
-      plan?: string
-      turnstileToken?: string
+    const limit = await enforceRateLimit(request, "checkout", 10, 60 * 60 * 1000)
+    if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds)
+    const body = await readJsonBody(request)
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 })
     }
-    const forwardedFor = request.headers.get("x-forwarded-for")
-    const remoteip = forwardedFor?.split(",")[0]?.trim()
+    const { email, plan, turnstileToken } = body as {
+      email?: unknown
+      plan?: unknown
+      turnstileToken?: unknown
+    }
+    const remoteip = getRequestClientAddress(request) || undefined
 
     const turnstileResult = await verifyTurnstile(
-      turnstileToken || "",
+      typeof turnstileToken === "string" ? turnstileToken : "",
       "checkout",
       remoteip
     )
@@ -69,17 +74,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
-
-    // Check if customer already exists in Stripe
-    const existingCustomers = await stripe.customers.list({
-      email: email.toLowerCase(),
-      limit: 1,
-    })
-
-    let customerId: string | undefined
-    if (existingCustomers.data.length > 0) {
-      customerId = existingCustomers.data[0].id
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL
+    if (!appUrl || (process.env.NODE_ENV === "production" && !appUrl.startsWith("https://"))) {
+      console.error("[Stripe] NEXT_PUBLIC_APP_URL must be configured with an HTTPS URL in production.")
+      return NextResponse.json({ error: "Checkout is temporarily unavailable." }, { status: 503 })
     }
 
     const sessionParams: Record<string, unknown> = {
@@ -108,12 +106,9 @@ export async function POST(request: NextRequest) {
       allow_promotion_codes: true,
     }
 
-    // If customer exists, use their ID; otherwise pre-fill email
-    if (customerId) {
-      sessionParams.customer = customerId
-    } else {
-      sessionParams.customer_email = email.toLowerCase()
-    }
+    // Never attach an unauthenticated checkout to an existing customer. Doing
+    // so could expose or reuse that customer's saved payment methods.
+    sessionParams.customer_email = email.toLowerCase()
 
     const session = await stripe.checkout.sessions.create(
       sessionParams as Parameters<typeof stripe.checkout.sessions.create>[0]
@@ -121,6 +116,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ url: session.url })
   } catch (error) {
+    if (error instanceof RequestInputError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
     console.error("[Stripe] Checkout session error:", error)
     return NextResponse.json(
       { error: "We're unable to process subscriptions right now. Please try again shortly." },
