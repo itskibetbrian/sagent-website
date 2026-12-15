@@ -22,6 +22,8 @@ yarn-error.log*
 
 # Firebase service account credentials
 /sagent-app-c350d-firebase-adminsdk-fbsvc-0fe40c615b.json
+/*-firebase-adminsdk-*.json
+/sagent-app-c350d-*.json
 
 # vercel
 .vercel
